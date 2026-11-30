@@ -17,7 +17,7 @@ export const clients = [
   {
     id: "cursor",
     name: "Cursor",
-    docsUrl: "https://cursor.com/docs/mcp",
+    docsUrl: "https://docs.grok.com/build/agents-window/mcp",
   },
   {
     id: "claude-code",
@@ -27,12 +27,12 @@ export const clients = [
   {
     id: "grok",
     name: "Grok",
-    docsUrl: "https://docs.x.ai/build/features/mcp-servers",
+    docsUrl: "https://docs.grok.com/build/features/mcp-servers",
   },
   {
     id: "opencode",
     name: "OpenCode",
-    docsUrl: "https://opencode.ai/v2/docs/mcp-servers",
+    docsUrl: "https://opencode.ai/docs/mcp-servers",
   },
   {
     id: "factory-droid",
@@ -85,7 +85,7 @@ export const features = [
     kind: "client-pattern",
     summary:
       "The model writes code that calls MCP tools. Intermediate results stay out of the prompt.",
-    specUrl: "https://www.anthropic.com/engineering/code-execution-with-mcp",
+    specUrl: "https://www.anthropic.com/research/code-execution-with-mcp",
     shippedAt: "2025-11-04",
   },
   {
@@ -163,7 +163,7 @@ export const status = {
       status: "partial",
       evidenceUrl: "https://cursor.com/docs/release-notes/ide",
       notes:
-        "IDE 3.30 (Nov 12) connects servers that only support the newer stateless handshake. The release does not name the revision or establish CLI and Cloud parity. Verified 2026-11-21.",
+        "IDE 3.30 (Nov 12) connects servers that only support the newer stateless handshake. The release does not name the revision or establish legacy CLI and Cloud parity. Verified 2026-11-21.",
     },
     "claude-code": {
       status: "yes",
@@ -176,13 +176,13 @@ export const status = {
       evidenceUrl:
         "https://github.com/xai-org/grok-build/blob/2bdd1d6a6369de0e8c68132ea4539e9abd9e14a8/crates/codegen/xai-grok-mcp/src/servers.rs",
       notes:
-        "Public source checked 2026-11-16 probes server/discover for 2026-07-28 on HTTP (including OAuth) and the ACP bridge for in-process SDK servers, with legacy fallback. Stdio stays on the 2025-11-25 initialize handshake; modern-only stdio servers are unsupported. Shipping version not verified.",
+        "Public source checked 2026-11-16 probes server/discover for 2026-07-28 on HTTP (including OAuth) and the ACP bridge for in-process SDK servers, with legacy fallback. Stdio stays on the 2025-11-25 initialize handshake; modern-only stdio servers are unsupported. Shipping version not verified. The public source is Grok Build 1.x; 2.0 runs Cursor's agent harness (Nov 30).",
     },
     opencode: {
       status: "yes",
-      evidenceUrl: "https://github.com/anomalyco/opencode/releases/tag/v2.4.0",
+      evidenceUrl: "https://github.com/anomalyco/opencode/releases/tag/v2.4.3",
       notes:
-        "2.4 defaults local and remote servers to auto: probes server/discover for 2026-07-28, then falls back to the legacy handshake. Stdio servers that exit on the probe are restarted once on legacy; HTTP probe timeouts also retry on legacy. protocol: legacy remains an escape hatch. Opt-in pool: true shares matching 2026-07-28 connections across directories. OpenCode 2.2 required protocol opt-in; OpenCode 1 still uses initialize.",
+        "2.4 defaults local and remote servers to auto: probes server/discover for 2026-07-28, then falls back to the legacy handshake. Stdio servers that exit on the probe are restarted once on legacy; HTTP probe timeouts and, since 2.4.3, HTTP 5xx probe errors also retry on legacy. protocol: legacy remains an escape hatch. Opt-in pool: true shares 2026-07-28 connections across directories; 2.4.3 also shares them across equivalent configs. OpenCode 2.2 required protocol opt-in; OpenCode 1 still uses initialize.",
     },
     "factory-droid": {
       status: "no",
@@ -216,11 +216,11 @@ export const status = {
       evidenceUrl:
         "https://github.com/xai-org/grok-build/blob/2bdd1d6a6369de0e8c68132ea4539e9abd9e14a8/crates/codegen/xai-grok-mcp/src/servers.rs",
       notes:
-        "Form (with schema validation) and URL elicitation when an input handler is attached; not advertised on ACP connections. Public source handles legacy elicitation/create and 2026-07-28 input_required round trips, including polling while a URL flow is pending. Stdio remains legacy-only.",
+        "Form (with schema validation) and URL elicitation when an input handler is attached; not advertised on ACP connections. Public source handles legacy elicitation/create and 2026-07-28 input_required round trips, including polling while a URL flow is pending. Stdio remains legacy-only. The public source is Grok Build 1.x; 2.0 runs Cursor's agent harness (Nov 30).",
     },
     opencode: {
       status: "yes",
-      evidenceUrl: "https://opencode.ai/v2/docs/mcp-servers#input-requests",
+      evidenceUrl: "https://opencode.ai/docs/mcp-servers#input-requests",
       notes:
         "OpenCode 2.2 advertises form and URL elicitation. Requests show as a form or a link to open; dismissing cancels. OpenCode 1 has no handler.",
     },
@@ -241,7 +241,7 @@ export const status = {
     },
     cursor: {
       status: "no",
-      evidenceUrl: "https://cursor.com/docs/mcp",
+      evidenceUrl: "https://docs.grok.com/build/agents-window/mcp",
       notes:
         "MCP docs and release notes checked 2026-11-18 do not document server events reaching the model or waking its session.",
     },
@@ -254,16 +254,16 @@ export const status = {
     },
     grok: {
       status: "no",
-      evidenceUrl: "https://docs.x.ai/build/features/mcp-servers",
+      evidenceUrl: "https://docs.grok.com/build/features/mcp-servers",
       notes:
-        "MCP docs checked 2026-11-18 describe tools and server setup, with no documented push-to-model or session-wake support. Changelog verification unavailable.",
+        "Terminal UI MCP docs, the Grok Build 2.0 what's-new page and release notes through 1.0.92 (Nov 19), checked 2026-11-30, document no push-to-model or session-wake support.",
     },
     opencode: {
       status: "partial",
       evidenceUrl:
-        "https://github.com/anomalyco/opencode/releases/tag/v2.4.0",
+        "https://github.com/anomalyco/opencode/releases/tag/v2.4.3",
       notes:
-        "2.4 ships Events Beta push delivery on 2026-07-28 with argument checks, heartbeats and reconnects. Event-triggered automations can send a prompt or run Code Mode or a shell command. mcp_events is removed; automations are on by default and automations: false disables watches. 2.4.2 keeps automations running after a failed run. Poll and webhook delivery are absent. The 2.4.2 client API still labels Events experimental, so support stays Partial.",
+        "2.4 ships Events Beta push delivery on 2026-07-28 with argument checks, heartbeats and reconnects. Event-triggered automations can send a prompt or run Code Mode or a shell command. mcp_events is removed; automations are on by default and automations: false disables watches. 2.4.2 keeps automations running after a failed run. 2.4.3 adds a Desktop Automations view to pause, resume, or delete event-driven automations. Poll and webhook delivery are absent. The 2.4.3 client API still labels Events experimental, so support stays Partial.",
     },
     "factory-droid": {
       status: "no",
@@ -281,7 +281,7 @@ export const status = {
     },
     cursor: {
       status: "no",
-      evidenceUrl: "https://cursor.com/docs/mcp",
+      evidenceUrl: "https://docs.grok.com/build/agents-window/mcp",
       notes:
         "Support table is Tools, Prompts, Resources, Roots, Elicitation, Apps. Tasks is absent. Cursor's own Task/subagent tool is unrelated.",
     },
@@ -296,7 +296,7 @@ export const status = {
       evidenceUrl:
         "https://github.com/xai-org/grok-build/blob/main/crates/codegen/xai-grok-mcp/src/servers.rs",
       notes:
-        "Client capabilities advertise elicitation and MCP UI mime types. No io.modelcontextprotocol/tasks. Grok's own background jobs are unrelated.",
+        "Grok Build 1.x source advertises elicitation and MCP UI mime types, not io.modelcontextprotocol/tasks. Grok's own background jobs are unrelated.",
     },
     opencode: {
       status: "no",
@@ -335,11 +335,12 @@ export const status = {
       status: "no",
       evidenceUrl:
         "https://github.com/xai-org/grok-build/blob/main/crates/codegen/xai-grok-pager/docs/user-guide/07-mcp-servers.md",
-      notes: "MCP goes through search_tool and use_tool, not model-written code that calls MCP.",
+      notes:
+        "In Grok Build 1.x, MCP goes through search_tool and use_tool, not model-written code that calls MCP. The Nov 30 announcement lists code mode and workflows for the 2.0 TUI; no docs say 2.0 code mode calls MCP tools.",
     },
     opencode: {
       status: "yes",
-      evidenceUrl: "https://opencode.ai/v2/docs/mcp-servers#permissions",
+      evidenceUrl: "https://opencode.ai/docs/mcp-servers#permissions",
       notes:
         "Default in OpenCode 2.2: the model calls tools.<server>.<tool>() inside execute. codemode: false on a server keeps its tools on the native tool list. OpenCode 1 has it behind OPENCODE_EXPERIMENTAL_CODE_MODE.",
     },
@@ -374,7 +375,7 @@ export const status = {
       evidenceUrl:
         "https://github.com/xai-org/grok-build/blob/main/crates/codegen/xai-grok-pager/docs/user-guide/07-mcp-servers.md",
       notes:
-        "search_tool finds MCP tools by name or description. use_tool calls them. The catalog is not dumped into the prompt.",
+        "Grok Build 1.x: search_tool finds MCP tools by name or description. use_tool calls them. The catalog is not dumped into the prompt.",
     },
     opencode: {
       status: "yes",
@@ -400,7 +401,7 @@ export const status = {
       status: "yes",
       evidenceUrl: "https://cursor.com/docs/release-notes/ide",
       notes:
-        "Customize > MCPs toggles a server. Click a tool name in the chat tools list to turn it off. CLI: agent mcp enable|disable and permissions.deny Mcp(server:tool). Team admins can limit a URL server's tools from its detail dialog. IDE 3.30 team allowlist URL rules match scheme, host, port and path, including wildcards and hosts with a trailing dot. IDE 3.31 (Nov 20) shows per-surface admin limits on each server and tool, and a team deny rule for a URL also blocks the same endpoint with a query string, extra slashes, or the other of http and https. Verified 2026-11-27.",
+        "Customize > MCPs toggles a server. Click a tool name in the chat tools list to turn it off. Legacy Cursor CLI: agent mcp enable|disable and permissions.deny Mcp(server:tool). Team admins can limit a URL server's tools from its detail dialog. IDE 3.30 team allowlist URL rules match scheme, host, port and path, including wildcards and hosts with a trailing dot. IDE 3.31 (Nov 20) shows per-surface admin limits on each server and tool, and a team deny rule for a URL also blocks the same endpoint with a query string, extra slashes, or the other of http and https. Verified 2026-11-27.",
     },
     "claude-code": {
       status: "yes",
@@ -411,13 +412,13 @@ export const status = {
     },
     grok: {
       status: "yes",
-      evidenceUrl: "https://docs.x.ai/build/features/permissions",
+      evidenceUrl: "https://docs.grok.com/build/features/permissions",
       notes:
         "enabled on the server, grok mcp enable|disable, TUI /mcps Space toggle. MCPTool allow/deny rules. Per-tool registration in ToolBridge.",
     },
     opencode: {
       status: "yes",
-      evidenceUrl: "https://opencode.ai/v2/docs/mcp-servers",
+      evidenceUrl: "https://opencode.ai/docs/mcp-servers",
       notes:
         "disabled: true keeps a server configured without connecting it. Permission rules can deny a prefixed MCP tool id. Managed policy mcp.use controls which MCP servers can be used (2.2.3). 2.4.2 fixes denied tools staying visible when a blanket deny is followed by narrower denies.",
     },
@@ -451,7 +452,8 @@ export const status = {
       status: "yes",
       evidenceUrl:
         "https://github.com/xai-org/grok-build/blob/main/crates/codegen/xai-grok-mcp/src/servers.rs",
-      notes: "Follows next_cursor on tool and resource lists until none remains.",
+      notes:
+        "Grok Build 1.x source follows next_cursor on tool and resource lists until none remains.",
     },
     opencode: {
       status: "yes",
@@ -479,7 +481,7 @@ export const status = {
       status: "yes",
       evidenceUrl: "https://cursor.com/docs/release-notes/ide",
       notes:
-        "Interactive Apps render in agent chat. IDE 3.30 lets an app call tools on its own server without a server/tool approval prompt; tools hidden from apps remain unavailable. CLI rendering not documented. Verified 2026-11-24.",
+        "Interactive Apps render in agent chat. IDE 3.30 lets an app call tools on its own server without a server/tool approval prompt; tools hidden from apps remain unavailable. Legacy CLI rendering not documented. Verified 2026-11-24.",
     },
     "claude-code": {
       status: "no",
@@ -492,7 +494,7 @@ export const status = {
       evidenceUrl:
         "https://github.com/xai-org/grok-build/blob/main/crates/codegen/xai-grok-mcp/src/servers.rs",
       notes:
-        "Advertises text/html;profile=mcp-app and recognizes app-only tools. No documented TUI renderer.",
+        "Grok Build 1.x source advertises text/html;profile=mcp-app and recognizes app-only tools. No documented TUI renderer; the Agents Window (formerly Cursor) renders Apps and is scored under Cursor.",
     },
     opencode: {
       status: "no",
@@ -516,7 +518,7 @@ export const status = {
     },
     cursor: {
       status: "no",
-      evidenceUrl: "https://cursor.com/docs/mcp",
+      evidenceUrl: "https://docs.grok.com/build/agents-window/mcp",
       notes:
         "Support table is Tools, Prompts, Resources, Roots, Elicitation, Apps. Skills load from .cursor/skills, .agents/skills, and plugins. No skills/list or io.modelcontextprotocol/skills.",
     },
@@ -528,16 +530,16 @@ export const status = {
     },
     grok: {
       status: "no",
-      evidenceUrl: "https://docs.x.ai/build/features/mcp-servers",
+      evidenceUrl: "https://docs.grok.com/build/features/skills-plugins-marketplaces",
       notes:
-        "MCP docs cover tools, OAuth, and approvals. No skills/list, skill://, or io.modelcontextprotocol/skills. docs.x.ai/build/features/skills is 404.",
+        "The TUI loads skills from .grok/skills, ~/.grok/skills, ~/.agents/skills, plugins, and [skills] paths. No skills/list, skill://, or io.modelcontextprotocol/skills.",
     },
     opencode: {
       status: "partial",
       evidenceUrl:
-        "https://github.com/anomalyco/opencode/blob/v2.4.2/packages/schema/src/config/flag.ts",
+        "https://github.com/anomalyco/opencode/blob/v2.4.3/packages/schema/src/config/flag.ts",
       notes:
-        "2.4.2 loads skills from servers that offer io.modelcontextprotocol/skills as <server>:<skill>, behind the experimental mcp_skills flag. Flags are off in releases; opt in with experimental.mcp_skills: true or OPENCODE_FLAGS=mcp_skills. A server that offers skills no longer has its instructions included. Not in the release notes or skills docs. Skills from .opencode/skills on disk remain.",
+        "2.4.2 loads skills from servers that offer io.modelcontextprotocol/skills as <server>:<skill>, behind the experimental mcp_skills flag. Flags are off in releases; opt in with experimental.mcp_skills: true or OPENCODE_FLAGS=mcp_skills. A server that offers skills no longer has its instructions included. 2.4.3 asks before loading an MCP skill, once per skill version. The skills docs do not cover it. Skills from .opencode/skills on disk remain.",
     },
     "factory-droid": {
       status: "no",
@@ -555,9 +557,9 @@ export const status = {
     },
     cursor: {
       status: "yes",
-      evidenceUrl: "https://cursor.com/docs/mcp",
+      evidenceUrl: "https://docs.grok.com/build/agents-window/mcp",
       notes:
-        "Marketplace Add to Cursor runs OAuth. Static CLIENT_ID/SECRET in mcp.json. CLI: agent mcp login. Cloud OAuth is per user on Cursor's backend. Servers that reject local redirect URLs sign in through a Cursor-hosted callback page (Oct 9). Cloud Agents show a sign-in card for missing permissions named by the server mid-call, and keep the granted scopes for later sign-ins (Oct 19). IDE 3.31 (Nov 20) signs in when the default local callback port is in use.",
+        "Marketplace Add to Grok Build runs OAuth. Static CLIENT_ID/SECRET in mcp.json. Legacy Cursor CLI: agent mcp login. Cloud OAuth is per user on Cursor's backend. Servers that reject local redirect URLs sign in through a Cursor-hosted callback page (Oct 9). Cloud Agents show a sign-in card for missing permissions named by the server mid-call, and keep the granted scopes for later sign-ins (Oct 19). IDE 3.31 (Nov 20) signs in when the default local callback port is in use.",
     },
     "claude-code": {
       status: "yes",
@@ -568,15 +570,15 @@ export const status = {
     },
     grok: {
       status: "yes",
-      evidenceUrl: "https://docs.x.ai/build/features/mcp-servers",
+      evidenceUrl: "https://docs.grok.com/build/features/mcp-servers",
       notes:
         "Remote HTTP triggers a browser flow. Tokens in ~/.grok/mcp_credentials.json. TUI /mcps i to authenticate.",
     },
     opencode: {
       status: "yes",
-      evidenceUrl: "https://github.com/anomalyco/opencode/releases/tag/v2.4.2",
+      evidenceUrl: "https://github.com/anomalyco/opencode/releases/tag/v2.4.3",
       notes:
-        "Automatic for remote servers. Uses a pre-registered client, then CIMD, then DCR (2.2). opencode mcp auth / list / logout. 2.2.7 keeps rotating-token logins across concurrent refreshes and temporary token-endpoint failures. 2.3.0 fixes refreshes and localhost redirects when a server rewrites 127.0.0.1. 2.4.2 fixes sign-in to servers whose URL has a query string, such as the AWS MCP Server.",
+        "Automatic for remote servers. Uses a pre-registered client, then CIMD, then DCR (2.2). opencode mcp auth / list / logout. 2.2.7 keeps rotating-token logins across concurrent refreshes and temporary token-endpoint failures. 2.3.0 fixes refreshes and localhost redirects when a server rewrites 127.0.0.1. 2.4.2 fixes sign-in to servers whose URL has a query string, such as the AWS MCP Server. 2.4.3 sends the granted scopes when refreshing tokens, fixing Microsoft Entra, and requests refresh tokens from Google.",
     },
     "factory-droid": {
       status: "yes",
@@ -596,7 +598,7 @@ export const status = {
       status: "yes",
       evidenceUrl: "https://cursor.com/changelog/auto-review",
       notes:
-        "Auto-review classifier plus mcpAllowlist. MCP follows Run Modes. Tools the server marks as requiring confirmation always prompt under Auto-review. CLI: approvalMode, /auto-review, --approve-mcps.",
+        "Auto-review classifier plus mcpAllowlist. MCP follows Run Modes. Tools the server marks as requiring confirmation always prompt under Auto-review. Legacy Cursor CLI: approvalMode, /auto-review, --approve-mcps.",
     },
     "claude-code": {
       status: "yes",
@@ -607,13 +609,13 @@ export const status = {
     },
     grok: {
       status: "yes",
-      evidenceUrl: "https://docs.x.ai/build/features/permissions",
+      evidenceUrl: "https://docs.grok.com/build/features/permissions",
       notes:
         "Ask (default), Auto classifier, Always-approve. MCPTool allow/deny. deny and PreToolUse still apply under always-approve.",
     },
     opencode: {
       status: "yes",
-      evidenceUrl: "https://opencode.ai/v2/docs/permissions",
+      evidenceUrl: "https://opencode.ai/docs/permissions",
       notes:
         "Ordered allow, ask, and deny rules. MCP tools use the same permission keys as their prefixed ids. No annotation-aware MCP policy.",
     },
@@ -640,7 +642,7 @@ export const timeline = [
   {
     date: "2025-11-04",
     title: "Anthropic: code execution with MCP",
-    href: "https://www.anthropic.com/engineering/code-execution-with-mcp",
+    href: "https://www.anthropic.com/research/code-execution-with-mcp",
   },
   {
     date: "2026-01-26",
@@ -692,9 +694,32 @@ export const timeline = [
     title: "Claude Code documents Skills over MCP in public beta",
     href: "https://code.claude.com/docs/en/mcp#use-skills-from-mcp-servers",
   },
+  {
+    date: "2026-11-30",
+    title: "Cursor is now Grok Build",
+    href: "https://grok.com/news/cursor-is-now-grok-build",
+  },
 ] satisfies readonly TimelineEvent[];
 
 export const news = [
+  {
+    slug: "cursor-is-now-grok-build",
+    title: "Cursor is now Grok Build",
+    publishedAt: "2026-11-30",
+    sourceName: "Grok",
+    sourceUrl: "https://grok.com/news/cursor-is-now-grok-build",
+    summary:
+      "Cursor becomes the Grok Build desktop app, whose rewritten Agents Window is in open beta, and the Grok Build TUI now runs Cursor's agent harness. Cursor's docs, including its MCP page, now redirect to docs.grok.com, which lists the same MCP support: Tools, Prompts, Resources, Roots, Elicitation, and Apps. Grok Build 2.0 reads existing MCP servers; Grok Build 1.x stays available with build = \"legacy\". The board keeps the desktop app under Cursor and the TUI under Grok, and statuses stay unchanged.",
+  },
+  {
+    slug: "opencode-mcp-skill-approval",
+    title: "OpenCode 2.4.3 asks before loading MCP skills",
+    publishedAt: "2026-11-29",
+    sourceName: "OpenCode release notes",
+    sourceUrl: "https://github.com/anomalyco/opencode/releases/tag/v2.4.3",
+    summary:
+      "A skill from an MCP server now asks for approval before it loads, and the approval covers one version of the skill. The feature stays behind the mcp_skills flag. The release also falls back to the legacy handshake when the stateless probe gets an HTTP 5xx, sends granted scopes on token refresh, which fixes Microsoft Entra, and adds a Desktop view for event-driven automations. Statuses stay unchanged.",
+  },
   {
     slug: "opencode-experimental-mcp-skills",
     title: "OpenCode 2.4.2 ships experimental skills from MCP servers",
@@ -863,7 +888,7 @@ export const news = [
     title: "Cursor CLI checks MCP resource saves and connects local worker servers",
     publishedAt: "2026-11-17",
     sourceName: "Cursor CLI release notes",
-    sourceUrl: "https://cursor.com/docs/cli/changelog",
+    sourceUrl: "https://cursor.com/docs/release-notes",
     summary:
       "MCP resource downloads follow file-write rules and approvals, must stay inside the workspace, and are refused in Ask and Plan modes. Self-hosted workers now connect URL servers in ~/.cursor/mcp.json at localhost, 127.0.0.1, or [::1]; other URL servers still run on Cursor's backend.",
   },
@@ -1067,7 +1092,7 @@ export const news = [
     title: "Cursor renders MCP Apps",
     publishedAt: "2026-02-01",
     sourceName: "Cursor docs",
-    sourceUrl: "https://cursor.com/docs/mcp",
+    sourceUrl: "https://docs.grok.com/build/agents-window/mcp",
     summary:
       "Cursor documents Tools, Prompts, Resources, Roots, Elicitation, and the MCP Apps extension. A tool can return interactive UI next to its result.",
   },
@@ -1076,7 +1101,7 @@ export const news = [
     title: "Anthropic: stop stuffing MCP tools into context, write code instead",
     publishedAt: "2025-11-04",
     sourceName: "Anthropic",
-    sourceUrl: "https://www.anthropic.com/engineering/code-execution-with-mcp",
+    sourceUrl: "https://www.anthropic.com/research/code-execution-with-mcp",
     summary:
       "Present MCP servers as code APIs. The model loads the tools it needs and filters results in a sandbox. Cloudflare called the same idea Code Mode. Claude Code added experimental, opt-in Code Mode in 2.1.323; the 2.1.328 changelog confirms MCP calls from scripts, so the board scores it partial.",
   },
