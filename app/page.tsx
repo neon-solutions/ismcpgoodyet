@@ -140,12 +140,12 @@ export default function Home() {
       </section>
 
       <section className="mt-16 max-w-2xl">
-        <h2 className="text-2xl font-semibold tracking-tight">Timeline</h2>
-        <ol className="mt-6">
+        <h2 className="sticky top-0 z-10 bg-white py-3 text-2xl font-semibold tracking-tight shadow-[inset_0_-1px_0_var(--color-neutral-200)]">Timeline</h2>
+        <ol className="mt-4">
           {site.timeline.map((event) => {
             const id = `${event.date}-${slugify(event.title)}`;
             return (
-              <li key={id} id={id} className="mt-4 first:mt-0">
+              <li key={id} id={id} className="mt-4 scroll-mt-16 first:mt-0">
                 <h3 className="text-base font-semibold">
                   {event.href ? (
                     <a href={event.href} className="underline">
@@ -164,10 +164,10 @@ export default function Home() {
       </section>
 
       <section className="mt-16 max-w-2xl">
-        <h2 className="text-2xl font-semibold tracking-tight">News</h2>
-        <ol className="mt-6">
+        <h2 className="sticky top-0 z-10 bg-white py-3 text-2xl font-semibold tracking-tight shadow-[inset_0_-1px_0_var(--color-neutral-200)]">News</h2>
+        <ol className="mt-4">
           {site.news.map((item) => (
-            <li key={item.slug} id={item.slug} className="mt-8 first:mt-0">
+            <li key={item.slug} id={item.slug} className="mt-8 scroll-mt-16 first:mt-0">
               <h3 className="text-xl font-semibold tracking-tight">
                 <a href={item.sourceUrl} className="underline">
                   {item.title}
