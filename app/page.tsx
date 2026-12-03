@@ -47,7 +47,7 @@ export default function Home() {
 
       <section className="mt-16">
         <h2 className="text-2xl font-semibold tracking-tight">Scoreboard</h2>
-        <div className="mt-6 overflow-x-auto">
+        <div className="mt-6 overflow-x-auto min-[1328px]:overflow-visible">
           <table className="w-full min-w-[80rem] table-fixed border-collapse text-left">
             <colgroup>
               <col className="w-36 sm:w-52" />
@@ -57,13 +57,13 @@ export default function Home() {
             </colgroup>
             <thead>
               <tr>
-                <th className="sticky left-0 z-10 border-b border-neutral-900 bg-white py-3 pr-4 font-semibold sm:pr-6">
+                <th className="sticky top-0 left-0 z-20 bg-white py-3 pr-4 font-semibold shadow-[inset_0_-1px_0_var(--color-neutral-900)] sm:pr-6">
                   Feature
                 </th>
                 {site.clients.map((client) => (
                   <th
                     key={client.id}
-                    className="border-b border-neutral-900 py-3 px-4 font-semibold"
+                    className="sticky top-0 z-10 bg-white py-3 px-4 font-semibold shadow-[inset_0_-1px_0_var(--color-neutral-900)]"
                   >
                     <a href={client.docsUrl} className="underline">
                       {client.name}
