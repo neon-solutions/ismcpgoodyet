@@ -155,9 +155,9 @@ export const status = {
   "stateless-2026-07-28": {
     codex: {
       status: "partial",
-      evidenceUrl: "https://github.com/openai/codex/pull/35724",
+      evidenceUrl: "https://github.com/openai/codex/pull/62552",
       notes:
-        "Opt-in mcp_2026_07_28. Default remains 2025-06-18. Stdio also needs CODEX_MCP_PROTOCOL_VERSION, or the off-by-default mcp_connection_sharing feature, which probes eligible local stdio servers (0.166.0).",
+        "HTTP servers stay on 2025-06-18 unless you opt in with mcp_2026_07_28. Since 0.173.0, mcp_connection_sharing is on by default: eligible local stdio servers are probed with server/discover for 2026-07-28 and fall back to initialize, including servers that answer the probe with an empty result. CODEX_MCP_PROTOCOL_VERSION=2026-07-28 pins a stdio server to the newer revision.",
     },
     cursor: {
       status: "partial",
@@ -537,9 +537,9 @@ export const status = {
     opencode: {
       status: "partial",
       evidenceUrl:
-        "https://github.com/anomalyco/opencode/blob/v2.4.3/packages/schema/src/config/flag.ts",
+        "https://github.com/anomalyco/opencode/pull/67384",
       notes:
-        "2.4.2 loads skills from servers that offer io.modelcontextprotocol/skills as <server>:<skill>, behind the experimental mcp_skills flag. Flags are off in releases; opt in with experimental.mcp_skills: true or OPENCODE_FLAGS=mcp_skills. A server that offers skills no longer has its instructions included. 2.4.3 asks before loading an MCP skill, once per skill version. The skills docs do not cover it. Skills from .opencode/skills on disk remain.",
+        "2.4.2 loads skills from servers that offer io.modelcontextprotocol/skills as <server>:<skill>, behind the experimental mcp_skills flag. Flags are off in releases; opt in with experimental.mcp_skills: true or OPENCODE_FLAGS=mcp_skills. A server that offers skills no longer has its instructions included. 2.4.3 asked before loading an MCP skill, once per skill version; 2.4.4 loads them without asking by default, and a skill rule for *@sha256:* set to ask restores the per-version prompt. The skills docs do not cover it. Skills from .opencode/skills on disk remain.",
     },
     "factory-droid": {
       status: "no",
@@ -702,6 +702,42 @@ export const timeline = [
 ] satisfies readonly TimelineEvent[];
 
 export const news = [
+  {
+    slug: "factory-droid-mcp-sign-in-fixes",
+    title: "Factory Droid 1.24 to 1.26 fix MCP sign-in failures",
+    publishedAt: "2026-12-03",
+    sourceName: "Factory release notes",
+    sourceUrl: "https://docs.factory.com/changelog/release-notes",
+    summary:
+      "A tool result that looks like an authentication failure no longer clears an MCP sign-in (1.24), a failed sign-in can be retried without leaving other servers disabled (1.25), and servers that advertise their issuer with a trailing slash sign in (1.26). OAuth stays Yes.",
+  },
+  {
+    slug: "opencode-mcp-skills-without-prompt",
+    title: "OpenCode 2.4.4 stops asking before loading MCP skills",
+    publishedAt: "2026-12-02",
+    sourceName: "OpenCode release notes",
+    sourceUrl: "https://github.com/anomalyco/opencode/releases/tag/v2.4.4",
+    summary:
+      "Versioned MCP skills now load without an approval prompt by default; a skill rule for *@sha256:* set to ask brings back the 2.4.3 prompt. MCP skills remain behind the mcp_skills flag, so Skills over MCP stays Partial. Instructions from MCP clients attached through the experimental client-mcp API now reach the model, and an in-flight tool call cut off by a session-expiry reconnect is retried.",
+  },
+  {
+    slug: "claude-code-mcp-add-web",
+    title: "Claude Code 2.1.335 adds claude.ai connectors from the terminal",
+    publishedAt: "2026-12-02",
+    sourceName: "Claude Code release notes",
+    sourceUrl: "https://github.com/anthropics/claude-code/releases/tag/v2.1.335",
+    summary:
+      "claude mcp add --web <name> <url> adds a remote MCP server as a claude.ai connector on paid plans. Servers with five-minute OAuth access tokens no longer refresh before every request, and MCP forms accept input after an optional field is emptied. Under an Enterprise Admin Console policy that turns local MCP servers off, Claude Code now stops local servers an admin has not allowlisted. Statuses stay unchanged.",
+  },
+  {
+    slug: "codex-default-stdio-discovery",
+    title: "Codex 0.173 tries stateless MCP on local stdio servers by default",
+    publishedAt: "2026-12-01",
+    sourceName: "Codex release notes",
+    sourceUrl: "https://github.com/openai/codex/releases/tag/rust-v0.173.0",
+    summary:
+      "MCP connection sharing is now on by default, so eligible local stdio servers are probed for 2026-07-28 and fall back to the initialize handshake, including older servers that require initialize first. HTTP servers still default to 2025-06-18 unless mcp_2026_07_28 is set, so Stateless spec stays Partial. Command hooks and hooks that run an MCP tool can also set onFailure to block, so a failed PreToolUse check stops the tool from running.",
+  },
   {
     slug: "cursor-is-now-grok-build",
     title: "Cursor is now Grok Build",
