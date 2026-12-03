@@ -16,6 +16,25 @@ function supportLabel(status: Support): string {
   }
 }
 
+function slugify(text: string): string {
+  return text
+    .toLowerCase()
+    .replace(/[^a-z0-9]+/g, "-")
+    .replace(/^-+|-+$/g, "");
+}
+
+function AnchorLink({ id, label }: { id: string; label: string }) {
+  return (
+    <a
+      href={`#${id}`}
+      aria-label={`Link to ${label}`}
+      className="ml-2 font-normal text-neutral-400 hover:text-neutral-700"
+    >
+      #
+    </a>
+  );
+}
+
 export default function Home() {
   const site = getSite();
   const barWidth = `${Math.round(site.score.ratio * 100)}%`;
@@ -74,7 +93,7 @@ export default function Home() {
             </thead>
             <tbody>
               {site.features.map((feature) => (
-                <tr key={feature.id}>
+                <tr key={feature.id} id={feature.id} className="scroll-mt-16">
                   <th className="sticky left-0 z-10 border-b border-neutral-200 bg-white py-5 pr-4 align-top sm:pr-6 font-semibold">
                     {feature.specUrl ? (
                       <a href={feature.specUrl} className="underline">
@@ -83,6 +102,7 @@ export default function Home() {
                     ) : (
                       feature.name
                     )}
+                    <AnchorLink id={feature.id} label={feature.name} />
                     <p className="mt-2 text-sm leading-6 font-normal text-neutral-600">
                       {feature.summary}
                     </p>
@@ -122,20 +142,24 @@ export default function Home() {
       <section className="mt-16 max-w-2xl">
         <h2 className="text-2xl font-semibold tracking-tight">Timeline</h2>
         <ol className="mt-6">
-          {site.timeline.map((event) => (
-            <li key={`${event.date}-${event.title}`} className="mt-4 first:mt-0">
-              <h3 className="text-base font-semibold">
-                {event.href ? (
-                  <a href={event.href} className="underline">
-                    {event.title}
-                  </a>
-                ) : (
-                  event.title
-                )}
-              </h3>
-              <p className="mt-1 text-neutral-600">{event.date}</p>
-            </li>
-          ))}
+          {site.timeline.map((event) => {
+            const id = `${event.date}-${slugify(event.title)}`;
+            return (
+              <li key={id} id={id} className="mt-4 first:mt-0">
+                <h3 className="text-base font-semibold">
+                  {event.href ? (
+                    <a href={event.href} className="underline">
+                      {event.title}
+                    </a>
+                  ) : (
+                    event.title
+                  )}
+                  <AnchorLink id={id} label={event.title} />
+                </h3>
+                <p className="mt-1 text-neutral-600">{event.date}</p>
+              </li>
+            );
+          })}
         </ol>
       </section>
 
@@ -143,11 +167,12 @@ export default function Home() {
         <h2 className="text-2xl font-semibold tracking-tight">News</h2>
         <ol className="mt-6">
           {site.news.map((item) => (
-            <li key={item.slug} className="mt-8 first:mt-0">
+            <li key={item.slug} id={item.slug} className="mt-8 first:mt-0">
               <h3 className="text-xl font-semibold tracking-tight">
                 <a href={item.sourceUrl} className="underline">
                   {item.title}
                 </a>
+                <AnchorLink id={item.slug} label={item.title} />
               </h3>
               <p className="mt-1 text-neutral-600">
                 {item.publishedAt} · {item.sourceName}
