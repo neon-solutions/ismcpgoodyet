@@ -197,7 +197,7 @@ export const status = {
       evidenceUrl:
         "https://github.com/openai/codex/blob/rust-v0.169.0/codex-rs/rmcp-client/src/rmcp_client.rs",
       notes:
-        "elicitation/create surfaces as mcpServer/elicitation/request. Form, URL, and openai/form. Tagged 0.169.0 source routes opt-in 2026-07-28 tool calls through input_required handling, answers input requests, and retries with request state.",
+        "elicitation/create surfaces as mcpServer/elicitation/request. Form, URL, and openai/form. Tagged 0.169.0 source routes opt-in 2026-07-28 tool calls through input_required handling, answers input requests, and retries with request state. 0.174.0 TUI forms accept integer and number fields with bounds checks, name the requesting server, and show a URL request's message on the Finish in Browser screen.",
     },
     cursor: {
       status: "partial",
@@ -289,7 +289,7 @@ export const status = {
       status: "partial",
       evidenceUrl: "https://code.claude.com/docs/en/mcp#mcp-tasks-that-run-on-the-server",
       notes:
-        "CLI since 2.1.304: polls tasks/get, answers input_required through tasks/update and cancels with tasks/cancel. Interactive terminals also work without feature-flag fetching on cloud providers and gateways. Esc defers a question; Enter in /tasks reopens it. HTTP reconnect and background handoff recovery exclude some servers. 2.1.331 adds eligible non-fork subagents and VS Code/local Desktop sessions with feature-flag fetching. Those apps cannot show task questions; an accepting Elicitation hook is needed to avoid cancellation. Desktop connectors and claude_desktop_config.json servers get no tasks. Cloud sessions support eligible claude.ai connectors, not project/plugin servers or cloud scheduled tasks. 2.1.332 accepts server task IDs up to 1,024 characters instead of failing above 128. tasks/list and task notifications remain unused. Verified 2026-11-27.",
+        "Terminal CLI, Agent SDK, and GitHub Actions sessions since 2.1.304; Agent SDK and stream-json runs need CLAUDE_AUTO_BACKGROUND_TASKS=1, and claude -p and Agent SDK sessions cancel a task that asks a question. Polls tasks/get, answers input_required through tasks/update and cancels with tasks/cancel. Interactive terminals also work without feature-flag fetching on cloud providers and gateways. Esc defers a question; Enter in /tasks reopens it. HTTP reconnect and background handoff recovery exclude some servers. 2.1.331 adds eligible non-fork subagents and VS Code/local Desktop sessions with feature-flag fetching. VS Code cannot show task questions, and Desktop can show one only while Claude is still replying; otherwise an accepting Elicitation hook is needed to avoid cancellation. Desktop connectors and claude_desktop_config.json servers get no tasks. Cloud sessions support eligible claude.ai connectors, not project/plugin servers or cloud scheduled tasks. 2.1.332 accepts server task IDs up to 1,024 characters instead of failing above 128. tasks/list and task notifications remain unused. Verified 2026-12-06.",
     },
     grok: {
       status: "no",
@@ -380,9 +380,9 @@ export const status = {
     opencode: {
       status: "yes",
       evidenceUrl:
-        "https://github.com/anomalyco/opencode/releases/tag/v2.3.1",
+        "https://github.com/anomalyco/opencode/releases/tag/v2.4.5",
       notes:
-        "Under default Code Mode (2.2) the prompt gets a catalog capped at about 2,000 tokens; search(...) returns signatures for omitted tools. 2.2.7 sends only what changed when servers connect, disconnect, or change tools. 2.3.1 raises each catalog tool summary's limit from 120 to 500 characters. Servers with codemode: false still load full schemas.",
+        "Under default Code Mode (2.2) the prompt gets a tool catalog, and search(...) returns signatures for tools it omits. Since 2.4.5 the catalog lists only each namespace with its tool count, plus pinned tools. Servers with codemode: false still load full schemas.",
     },
     "factory-droid": {
       status: "yes",
@@ -572,7 +572,7 @@ export const status = {
       status: "yes",
       evidenceUrl: "https://docs.grok.com/build/features/mcp-servers",
       notes:
-        "Remote HTTP triggers a browser flow. Tokens in ~/.grok/mcp_credentials.json. TUI /mcps i to authenticate.",
+        "Remote HTTP triggers a browser flow. Tokens in ~/.grok/mcp_credentials.json. TUI /mcps i to authenticate. Grok Build 2.0.9 (Dec 3) signs in to servers that only support client metadata documents, and continues when the saved credential store cannot be read.",
     },
     opencode: {
       status: "yes",
@@ -702,6 +702,51 @@ export const timeline = [
 ] satisfies readonly TimelineEvent[];
 
 export const news = [
+  {
+    slug: "opencode-mcp-resilience",
+    title: "OpenCode 2.4.5 keeps MCP tools through dropped connections",
+    publishedAt: "2026-12-04",
+    sourceName: "OpenCode release notes",
+    sourceUrl: "https://github.com/anomalyco/opencode/releases/tag/v2.4.5",
+    summary:
+      "When an MCP server drops, its tools stay listed and the next call reconnects; new sessions start from each server's saved tool list instead of waiting for it to connect, and a server whose command is missing or whose URL answers 404 or 410 is dropped. The mcp_resilience flag is removed. The Code Mode catalog now lists only namespaces and pinned tools, and the model finds the rest with search. The release also fixes several MCP reconnect and sign-in failures. Statuses stay unchanged.",
+  },
+  {
+    slug: "claude-code-mcp-fixes-2-1-337",
+    title: "Claude Code 2.1.336 and 2.1.337 fix MCP tool loading and sign-in",
+    publishedAt: "2026-12-04",
+    sourceName: "Claude Code release notes",
+    sourceUrl: "https://github.com/anthropics/claude-code/releases/tag/v2.1.337",
+    summary:
+      "2.1.336 removes a delay of up to 25 seconds before tools appear from HTTP servers whose change-notification stream is never acknowledged. 2.1.337 stops a sign-in from VS Code, Claude Desktop or Remote Control deleting a working MCP sign-in another session stored, keeps MCP skills from disappearing when a server rate-limits a second request at startup, and lets Claude reload the MCP tools it had loaded before a compaction on third-party providers or with telemetry or feature flags off. Hooks now receive built_in in MCP server details. Statuses stay unchanged.",
+  },
+  {
+    slug: "factory-droid-sdk-preloaded-mcp-tools",
+    title: "Factory Droid 1.28 lets SDK sessions start with MCP tools loaded",
+    publishedAt: "2026-12-04",
+    sourceName: "Factory release notes",
+    sourceUrl: "https://docs.factory.com/changelog/release-notes",
+    summary:
+      "SDK callers can start a session with chosen MCP tools already loaded for its first message. Signing in to an MCP server that refuses Factory's usual sign-in now completes instead of erroring, and the MCP catalog lists many more remote servers. Statuses stay unchanged.",
+  },
+  {
+    slug: "codex-numeric-mcp-forms",
+    title: "Codex 0.174 fills numeric MCP form fields in the terminal",
+    publishedAt: "2026-12-03",
+    sourceName: "Codex release notes",
+    sourceUrl: "https://github.com/openai/codex/releases/tag/rust-v0.174.0",
+    summary:
+      "TUI elicitation forms now accept integer and number fields with defaults and bounds checks, name the requesting server, and show a URL request's instructions on the Finish in Browser screen. When an HTTP server's session expires while Codex answers an elicitation, in-flight calls fail instead of staying pending and the next call reconnects, and servers that reject the stateless discovery probe with a bare HTTP 400 fall back to the initialize handshake. HTTP servers still default to 2025-06-18, so Stateless spec stays Partial.",
+  },
+  {
+    slug: "grok-build-cimd-only-sign-in",
+    title: "Grok Build 2.0.9 signs in to MCP servers that only support CIMD",
+    publishedAt: "2026-12-03",
+    sourceName: "Grok Build changelog",
+    sourceUrl: "https://grok.com/product/build/changelog",
+    summary:
+      "MCP sign-in works with servers that only support client metadata documents, and continues when the saved credential store cannot be read. OAuth stays Yes.",
+  },
   {
     slug: "factory-droid-mcp-sign-in-fixes",
     title: "Factory Droid 1.24 to 1.26 fix MCP sign-in failures",
