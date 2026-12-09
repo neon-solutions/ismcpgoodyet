@@ -180,9 +180,9 @@ export const status = {
     },
     opencode: {
       status: "yes",
-      evidenceUrl: "https://github.com/anomalyco/opencode/releases/tag/v2.4.3",
+      evidenceUrl: "https://github.com/anomalyco/opencode/releases/tag/v2.5.0",
       notes:
-        "2.4 defaults local and remote servers to auto: probes server/discover for 2026-07-28, then falls back to the legacy handshake. Stdio servers that exit on the probe are restarted once on legacy; HTTP probe timeouts and, since 2.4.3, HTTP 5xx probe errors also retry on legacy. protocol: legacy remains an escape hatch. Opt-in pool: true shares 2026-07-28 connections across directories; 2.4.3 also shares them across equivalent configs. OpenCode 2.2 required protocol opt-in; OpenCode 1 still uses initialize.",
+        "2.4 defaults local and remote servers to auto: probes server/discover for 2026-07-28, then falls back to the legacy handshake. Stdio servers that exit on the probe are restarted once on legacy; HTTP probe timeouts and, since 2.4.3, HTTP 5xx probe errors also retry on legacy. protocol: legacy remains an escape hatch. pool shares 2026-07-28 connections across directories with equivalent configs; since 2.5.0 it is on by default for remote servers (pool: false opts out) and stays opt-in for local ones. OpenCode 2.2 required protocol opt-in; OpenCode 1 still uses initialize.",
     },
     "factory-droid": {
       status: "no",
@@ -207,9 +207,9 @@ export const status = {
     },
     "claude-code": {
       status: "yes",
-      evidenceUrl: "https://github.com/anthropics/claude-code/releases/tag/v2.1.326",
+      evidenceUrl: "https://github.com/anthropics/claude-code/releases/tag/v2.1.339",
       notes:
-        "Form or URL dialogs appear automatically. Cloud sessions show a form card (2.1.316). Elicitation hooks and Agent SDK onElicitation can answer without a dialog. 2.1.326 fixes Tab and Shift+Tab navigation between form fields and clears a required field's tick when emptied.",
+        "Form or URL dialogs appear automatically. Cloud sessions show a form card (2.1.316). Elicitation hooks and Agent SDK onElicitation can answer without a dialog. 2.1.326 fixes Tab and Shift+Tab navigation between form fields and clears a required field's tick when emptied. 2.1.339 adds forms for MCP input requests to the VS Code extension's new look.",
     },
     grok: {
       status: "yes",
@@ -497,9 +497,10 @@ export const status = {
         "Grok Build 1.x source advertises text/html;profile=mcp-app and recognizes app-only tools. No documented TUI renderer; the Agents Window (formerly Cursor) renders Apps and is scored under Cursor.",
     },
     opencode: {
-      status: "no",
-      evidenceUrl: "https://github.com/anomalyco/opencode/issues/10884",
-      notes: "Open request. No Apps host in core.",
+      status: "partial",
+      evidenceUrl: "https://github.com/anomalyco/opencode/pull/68890",
+      notes:
+        "2.5.0 renders Apps in the desktop app behind the experimental mcp_apps flag, off in releases: opt in with experimental.mcp_apps: true, OPENCODE_FLAGS=mcp_apps, or Settings > Experimental. Views run in a sandboxed frame, can call tools their server opens to the app through the session's permission checks, show for tools called from Code Mode, and can move to the side panel; app-only tools are hidden from the model. The TUI, ACP, opencode run and web show the text result.",
     },
     "factory-droid": {
       status: "no",
@@ -702,6 +703,51 @@ export const timeline = [
 ] satisfies readonly TimelineEvent[];
 
 export const news = [
+  {
+    slug: "factory-droid-mcp-sign-in-keys",
+    title: "Factory Droid 1.30 fixes keys and token refresh in MCP sign-in",
+    publishedAt: "2026-12-09",
+    sourceName: "Factory release notes",
+    sourceUrl: "https://docs.factory.com/changelog/release-notes",
+    summary:
+      "During MCP sign-in, Esc now skips only the server signing in and Ctrl+C exits the sign-in. A saved MCP sign-in now refreshes only with the service that issued it. OAuth stays Yes.",
+  },
+  {
+    slug: "opencode-mcp-apps-desktop",
+    title: "OpenCode 2.5 renders MCP Apps in the desktop app behind a flag",
+    publishedAt: "2026-12-08",
+    sourceName: "OpenCode pull request",
+    sourceUrl: "https://github.com/anomalyco/opencode/pull/68890",
+    summary:
+      "With the experimental mcp_apps flag on, the desktop app draws an MCP tool's interactive view in a sandboxed frame under the call, including calls made from Code Mode, and the view can call tools its server opens to the app through the session's permission checks. The TUI and web app show the text result. The flag is off in releases until you turn it on in Settings > Experimental, with experimental.mcp_apps: true, or OPENCODE_FLAGS=mcp_apps, and the release notes list only its experimental API endpoints, so MCP Apps moves from No to Partial. Remote servers on 2026-07-28 now share one connection across directories by default; pool: false opts out.",
+  },
+  {
+    slug: "claude-code-mcp-fixes-2-1-340",
+    title: "Claude Code 2.1.339 and 2.1.340 add VS Code MCP forms and fix tool calls",
+    publishedAt: "2026-12-08",
+    sourceName: "Claude Code release notes",
+    sourceUrl: "https://github.com/anthropics/claude-code/releases/tag/v2.1.340",
+    summary:
+      "2.1.339 adds forms for answering MCP input requests to the VS Code extension's new look, makes Ctrl+C and Ctrl+D cancel MCP server forms when pressed twice, keeps quoted arguments together in MCP prompt commands, and lets Claude see images in failed MCP tool results. 2.1.340 fixes MCP tools staying unavailable after a slow reply from a remote server, calls hanging after a bad reply, and results with many images being cut short. Auto mode now blocks browser and simulator actions from MCP servers, such as Playwright clicks, when its safety check flags them, even if a rule allows them. Statuses stay unchanged.",
+  },
+  {
+    slug: "opencode-mcp-file-results-2-4-6",
+    title: "OpenCode 2.4.6 fixes MCP file results and Dropbox rate limits",
+    publishedAt: "2026-12-07",
+    sourceName: "OpenCode release notes",
+    sourceUrl: "https://github.com/anomalyco/opencode/releases/tag/v2.4.6",
+    summary:
+      "MCP file results drop MIME parameters so stored media is classified by its bare type, Dropbox MCP connects without the ?codemode query parameter that triggered 429 rate limits, and MCP lazy-loading is faster. Subagent prompt automations can set a target model. Statuses stay unchanged.",
+  },
+  {
+    slug: "grok-build-mcp-doctor-cursor-config",
+    title: "Grok Build 2.0.13 names Cursor MCP servers in grok mcp doctor",
+    publishedAt: "2026-12-05",
+    sourceName: "Grok Build changelog",
+    sourceUrl: "https://grok.com/product/build/changelog",
+    summary:
+      "grok inspect and grok mcp doctor name servers from ~/.cursor/mcp.json or a project's .cursor/mcp.json, and doctor quotes a working --trust command. MCP servers blocked by team policy show as failed in /mcps. Statuses stay unchanged.",
+  },
   {
     slug: "opencode-mcp-resilience",
     title: "OpenCode 2.4.5 keeps MCP tools through dropped connections",
