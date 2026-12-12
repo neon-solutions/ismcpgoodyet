@@ -157,7 +157,7 @@ export const status = {
       status: "partial",
       evidenceUrl: "https://github.com/openai/codex/pull/62552",
       notes:
-        "HTTP servers stay on 2025-06-18 unless you opt in with mcp_2026_07_28. Since 0.173.0, mcp_connection_sharing is on by default: eligible local stdio servers are probed with server/discover for 2026-07-28 and fall back to initialize, including servers that answer the probe with an empty result. CODEX_MCP_PROTOCOL_VERSION=2026-07-28 pins a stdio server to the newer revision.",
+        "HTTP servers stay on 2025-06-18 unless you opt in with mcp_2026_07_28. Since 0.173.0, mcp_connection_sharing is on by default: eligible local stdio servers are probed with server/discover for 2026-07-28 and fall back to initialize, including servers that answer the probe with an empty result. 0.176.0 reconnects legacy servers that reject discovery requests over HTTP or stdio. CODEX_MCP_PROTOCOL_VERSION=2026-07-28 pins a stdio server to the newer revision.",
     },
     cursor: {
       status: "partial",
@@ -207,9 +207,9 @@ export const status = {
     },
     "claude-code": {
       status: "yes",
-      evidenceUrl: "https://github.com/anthropics/claude-code/releases/tag/v2.1.339",
+      evidenceUrl: "https://github.com/anthropics/claude-code/releases/tag/v2.1.346",
       notes:
-        "Form or URL dialogs appear automatically. Cloud sessions show a form card (2.1.316). Elicitation hooks and Agent SDK onElicitation can answer without a dialog. 2.1.326 fixes Tab and Shift+Tab navigation between form fields and clears a required field's tick when emptied. 2.1.339 adds forms for MCP input requests to the VS Code extension's new look.",
+        "Form or URL dialogs appear automatically. Cloud sessions show a form card (2.1.316). Elicitation hooks and Agent SDK onElicitation can answer without a dialog. 2.1.326 fixes Tab and Shift+Tab navigation between form fields and clears a required field's tick when emptied. 2.1.339 adds forms for MCP input requests to the VS Code extension's new look; 2.1.346 adds URL requests, such as a sign-in page, and forms in the panel's old look.",
     },
     grok: {
       status: "yes",
@@ -289,7 +289,7 @@ export const status = {
       status: "partial",
       evidenceUrl: "https://code.claude.com/docs/en/mcp#mcp-tasks-that-run-on-the-server",
       notes:
-        "Terminal CLI, Agent SDK, and GitHub Actions sessions since 2.1.304; Agent SDK and stream-json runs need CLAUDE_AUTO_BACKGROUND_TASKS=1, and claude -p and Agent SDK sessions cancel a task that asks a question. Polls tasks/get, answers input_required through tasks/update and cancels with tasks/cancel. Interactive terminals also work without feature-flag fetching on cloud providers and gateways. Esc defers a question; Enter in /tasks reopens it. HTTP reconnect and background handoff recovery exclude some servers. 2.1.331 adds eligible non-fork subagents and VS Code/local Desktop sessions with feature-flag fetching. VS Code cannot show task questions, and Desktop can show one only while Claude is still replying; otherwise an accepting Elicitation hook is needed to avoid cancellation. Desktop connectors and claude_desktop_config.json servers get no tasks. Cloud sessions support eligible claude.ai connectors, not project/plugin servers or cloud scheduled tasks. 2.1.332 accepts server task IDs up to 1,024 characters instead of failing above 128. tasks/list and task notifications remain unused. Verified 2026-12-06.",
+        "Terminal CLI, Agent SDK, and GitHub Actions sessions since 2.1.304; Agent SDK and stream-json runs need CLAUDE_AUTO_BACKGROUND_TASKS=1, and claude -p and Agent SDK sessions cancel a task that asks a question. Polls tasks/get, answers input_required through tasks/update and cancels with tasks/cancel. Interactive terminals also work without feature-flag fetching on cloud providers and gateways. Esc defers a question; Enter in /tasks reopens it. 2.1.331 adds eligible non-fork subagents and VS Code/local Desktop sessions with feature-flag fetching. VS Code opens a task's question form since 2.1.346. Desktop shows a question only while Claude is still replying, except a claude.ai connector's task, answered on a card with Claude Desktop v18.57950.2 or later; otherwise an accepting Elicitation hook is needed to avoid cancellation. claude_desktop_config.json servers get no tasks. In the cloud, eligible claude.ai connectors get tasks in cloud sessions, Anthropic-hosted cloud scheduled tasks, cloud Cowork sessions and new paid-plan claude.ai chats; .mcp.json and plugin servers and self-hosted scheduled tasks do not, and Cowork and scheduled tasks cannot answer a task's question. 2.1.332 accepts server task IDs up to 1,024 characters instead of failing above 128. tasks/list and task notifications remain unused. Verified 2026-12-12.",
     },
     grok: {
       status: "no",
@@ -426,7 +426,7 @@ export const status = {
       status: "yes",
       evidenceUrl: "https://docs.factory.com/changelog/release-notes",
       notes:
-        "disabled: true or /mcp toggles a server without removing it. enabledTools allow list, disabledTools deny list. 1.17 lets admins add MCP servers for a user group on top of the organization allowlist.",
+        "disabled: true or /mcp toggles a server without removing it. enabledTools allow list, disabledTools deny list. 1.17 lets admins add MCP servers for a user group on top of the organization allowlist. 1.32.0 renames MCP tools, so hook matchers must use the name Droid lists; 1.32.1 accepts the older names again in tool selection flags, custom Droid tool lists, MCP server settings and hooks.",
     },
   },
   "list-pagination": {
@@ -500,7 +500,7 @@ export const status = {
       status: "partial",
       evidenceUrl: "https://github.com/anomalyco/opencode/pull/68890",
       notes:
-        "2.5.0 renders Apps in the desktop app behind the experimental mcp_apps flag, off in releases: opt in with experimental.mcp_apps: true, OPENCODE_FLAGS=mcp_apps, or Settings > Experimental. Views run in a sandboxed frame, can call tools their server opens to the app through the session's permission checks, show for tools called from Code Mode, and can move to the side panel; app-only tools are hidden from the model. The TUI, ACP, opencode run and web show the text result.",
+        "2.5.0 renders Apps in the desktop app behind the experimental mcp_apps flag, off in releases: opt in with experimental.mcp_apps: true, OPENCODE_FLAGS=mcp_apps, or Settings > Experimental. Views run in a sandboxed frame, can call tools their server opens to the app through the session's permission checks, show for tools called from Code Mode, and can move to the side panel; app-only tools are hidden from the model, and since 2.5.1 so are ui:// resources. The TUI, ACP, opencode run and web show the text result.",
     },
     "factory-droid": {
       status: "no",
@@ -527,7 +527,7 @@ export const status = {
       status: "partial",
       evidenceUrl: "https://code.claude.com/docs/en/mcp#use-skills-from-mcp-servers",
       notes:
-        "Public beta since 2.1.331; the 2.1.332 release notes list MCP skills as server:skill in the / menu. Works in terminals (including JetBrains) and local Desktop sessions with servers on 2026-07-28. Requires a supported model, direct Anthropic access and feature-flag fetching. Pro/Max/Ultra login and long-lived tokens are on; Team/Enterprise login needs admin enablement. VS Code and API key/Console access are rolling out. Cloud sessions, headless runs, Agent SDK and cloud providers are unsupported. Filesystem and plugin skills remain available. Verified 2026-11-27.",
+        "Public beta since 2.1.331; the 2.1.332 release notes list MCP skills as server:skill in the / menu. Works in terminals (including JetBrains), VS Code and local Desktop sessions with servers on 2026-07-28. Requires a supported model, direct Anthropic access and feature-flag fetching. Pro/Max/Ultra login, API keys, Console login and long-lived tokens are on, though API key, Console and token sign-ins load no claude.ai connectors; Team/Enterprise login needs admin enablement. Cloud sessions, claude -p, remote-control server mode, GitHub Actions, Agent SDK, cloud providers, and Desktop connectors, extensions and claude_desktop_config.json servers are unsupported. Filesystem and plugin skills remain available. Verified 2026-12-12.",
     },
     grok: {
       status: "no",
@@ -560,14 +560,14 @@ export const status = {
       status: "yes",
       evidenceUrl: "https://docs.grok.com/build/agents-window/mcp",
       notes:
-        "Marketplace Add to Grok Build runs OAuth. Static CLIENT_ID/SECRET in mcp.json. Legacy Cursor CLI: agent mcp login. Cloud OAuth is per user on Cursor's backend. Servers that reject local redirect URLs sign in through a Cursor-hosted callback page (Oct 9). Cloud Agents show a sign-in card for missing permissions named by the server mid-call, and keep the granted scopes for later sign-ins (Oct 19). IDE 3.31 (Nov 20) signs in when the default local callback port is in use.",
+        "Marketplace Add to Grok Build runs OAuth. Static CLIENT_ID/SECRET in mcp.json. Legacy Cursor CLI: agent mcp login. Cloud OAuth is per user on Cursor's backend. Servers that reject local redirect URLs sign in through a Cursor-hosted callback page (Oct 9). Cloud Agents show a sign-in card for missing permissions named by the server mid-call, and keep the granted scopes for later sign-ins (Oct 19). IDE 3.31 (Nov 20) signs in when the default local callback port is in use. Desktop 3.33 (Dec 9) shows sign-in progress with Cancel and Reopen; 3.34 (Dec 10) says why a sign-in failed and names missing setup values.",
     },
     "claude-code": {
       status: "yes",
       evidenceUrl:
         "https://code.claude.com/docs/en/mcp#authenticate-with-remote-mcp-servers",
       notes:
-        "/mcp or claude mcp login. Discovers CIMD; DCR and pre-configured client id/secret also work. Prompts to re-authenticate when a server asks for more scope mid-call (2.1.288). Agent SDK does not open a browser: sign in interactively first to reuse stored OAuth credentials, or pass Authorization.",
+        "/mcp or claude mcp login. Discovers CIMD; DCR and pre-configured client id/secret also work. Prompts to re-authenticate when a server asks for more scope mid-call (2.1.288). 2.1.341 changes how sign-in picks its local port; a provider that accepts only one port needs --callback-port. Agent SDK does not open a browser: sign in interactively first to reuse stored OAuth credentials, or pass Authorization.",
     },
     grok: {
       status: "yes",
@@ -599,14 +599,14 @@ export const status = {
       status: "yes",
       evidenceUrl: "https://cursor.com/changelog/auto-review",
       notes:
-        "Auto-review classifier plus mcpAllowlist. MCP follows Run Modes. Tools the server marks as requiring confirmation always prompt under Auto-review. Legacy Cursor CLI: approvalMode, /auto-review, --approve-mcps.",
+        "Auto-review classifier plus mcpAllowlist. MCP follows Run Modes. Tools the server marks as requiring confirmation always prompt under Auto-review. Desktop 3.33 (Dec 9): Always Run for a tool also approves its requests already waiting. Legacy Cursor CLI: approvalMode, /auto-review, --approve-mcps.",
     },
     "claude-code": {
       status: "yes",
       evidenceUrl:
         "https://code.claude.com/docs/en/agent-sdk/permissions#permission-modes",
       notes:
-        "default prompts for unmatched MCP calls. allowedTools pre-approves. acceptEdits does not auto-approve MCP. anthropic/requiresUserInteraction forces a prompt.",
+        "default prompts for unmatched MCP calls. allowedTools pre-approves. acceptEdits does not auto-approve MCP. anthropic/requiresUserInteraction forces a prompt. Since 2.1.341, tools without their own setting on a claude.ai connector your organization limits ask before every use, except in the desktop app's local and SSH sessions, which apply ordinary permission rules.",
     },
     grok: {
       status: "yes",
@@ -703,6 +703,51 @@ export const timeline = [
 ] satisfies readonly TimelineEvent[];
 
 export const news = [
+  {
+    slug: "factory-droid-mcp-tool-names",
+    title: "Factory Droid 1.32 renames MCP tools, and 1.32.1 accepts the old names",
+    publishedAt: "2026-12-11",
+    sourceName: "Factory release notes",
+    sourceUrl: "https://docs.factory.com/changelog/release-notes",
+    summary:
+      "1.32.0 changes MCP tool names, so a hook matcher must use the name Droid lists for the tool. 1.32.1 accepts the older names again in tool selection flags, custom Droid tool lists, MCP server settings and hooks. 1.31.0 makes rows in /mcp clickable. Statuses stay unchanged.",
+  },
+  {
+    slug: "claude-code-mcp-fixes-2-1-346",
+    title: "Claude Code 2.1.341 to 2.1.346 bring MCP links and forms to VS Code",
+    publishedAt: "2026-12-11",
+    sourceName: "Claude Code release notes",
+    sourceUrl: "https://github.com/anthropics/claude-code/releases/tag/v2.1.346",
+    summary:
+      "2.1.346 lets the VS Code extension open links that MCP servers ask for, such as sign-in pages, and show their forms in the panel's old look. It also picks up tool changes from servers that don't declare tools.listChanged, saves background MCP results over 50,000 characters to a file unless a tool raises the limit with anthropic/maxResultSizeChars, and hides secret header and environment values in claude mcp get. 2.1.345 fixes \"Prompt is too long\" when MCP tools are too large for one request and servers being skipped for up to 15 minutes after a settings fix. 2.1.341 fixes remote servers asking for sign-in again after several sessions used them at once, and makes tools without their own setting on organization-limited claude.ai connectors ask before every use. Statuses stay unchanged.",
+  },
+  {
+    slug: "codex-legacy-mcp-discovery-fallback",
+    title: "Codex 0.176 reconnects legacy MCP servers that reject discovery",
+    publishedAt: "2026-12-10",
+    sourceName: "Codex release notes",
+    sourceUrl: "https://github.com/openai/codex/releases/tag/rust-v0.176.0",
+    summary:
+      "Legacy MCP servers that reject the stateless discovery request over HTTP or stdio connect again. TypeScript SDK users no longer need to install the MCP SDK separately for type declarations. HTTP servers still default to 2025-06-18, so Stateless spec stays Partial.",
+  },
+  {
+    slug: "grok-build-desktop-mcp-sign-in",
+    title: "Grok Build Desktop 3.33 and 3.34 explain failed MCP sign-ins",
+    publishedAt: "2026-12-10",
+    sourceName: "Grok Build changelog",
+    sourceUrl: "https://grok.com/product/build/changelog",
+    summary:
+      "In the desktop app, formerly Cursor, 3.33 makes Always Run on an MCP tool approve its requests already waiting and shows sign-in progress with Cancel and Reopen. 3.34 says why an MCP sign-in failed and names missing setup values, signs in to Box from the app, and stops passing your Grok Build sign-in to MCP servers on your computer. Hooks on MCP tool calls receive the call ID and server name, and project servers that use ${workspaceFolder} start in the project's folder. Statuses stay unchanged.",
+  },
+  {
+    slug: "opencode-mcp-apps-resources-2-5-1",
+    title: "OpenCode 2.5.1 keeps MCP Apps resources away from the model",
+    publishedAt: "2026-12-09",
+    sourceName: "OpenCode release notes",
+    sourceUrl: "https://github.com/anomalyco/opencode/releases/tag/v2.5.1",
+    summary:
+      "MCP Apps ui:// resources no longer appear in the model's resource list. Interrupted Code Mode sub-calls are recorded separately from errors. MCP Apps stays Partial behind the mcp_apps flag.",
+  },
   {
     slug: "factory-droid-mcp-sign-in-keys",
     title: "Factory Droid 1.30 fixes keys and token refresh in MCP sign-in",
