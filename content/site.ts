@@ -207,9 +207,9 @@ export const status = {
     },
     "claude-code": {
       status: "yes",
-      evidenceUrl: "https://github.com/anthropics/claude-code/releases/tag/v2.1.346",
+      evidenceUrl: "https://github.com/anthropics/claude-code/releases/tag/v2.1.348",
       notes:
-        "Form or URL dialogs appear automatically. Cloud sessions show a form card (2.1.316). Elicitation hooks and Agent SDK onElicitation can answer without a dialog. 2.1.326 fixes Tab and Shift+Tab navigation between form fields and clears a required field's tick when emptied. 2.1.339 adds forms for MCP input requests to the VS Code extension's new look; 2.1.346 adds URL requests, such as a sign-in page, and forms in the panel's old look.",
+        "Form or URL dialogs appear automatically. Cloud sessions show a form card (2.1.316). Elicitation hooks and Agent SDK onElicitation can answer without a dialog. 2.1.326 fixes Tab and Shift+Tab navigation between form fields and clears a required field's tick when emptied. 2.1.339 adds forms for MCP input requests to the VS Code extension's new look; 2.1.346 adds URL requests, such as a sign-in page, and forms in the panel's old look. 2.1.348 no longer cancels some forms after a sign-in or reconnect, and HTTP tool calls no longer time out after 60 seconds while a form is open.",
     },
     grok: {
       status: "yes",
@@ -289,7 +289,7 @@ export const status = {
       status: "partial",
       evidenceUrl: "https://code.claude.com/docs/en/mcp#mcp-tasks-that-run-on-the-server",
       notes:
-        "Terminal CLI, Agent SDK, and GitHub Actions sessions since 2.1.304; Agent SDK and stream-json runs need CLAUDE_AUTO_BACKGROUND_TASKS=1, and claude -p and Agent SDK sessions cancel a task that asks a question. Polls tasks/get, answers input_required through tasks/update and cancels with tasks/cancel. Interactive terminals also work without feature-flag fetching on cloud providers and gateways. Esc defers a question; Enter in /tasks reopens it. 2.1.331 adds eligible non-fork subagents and VS Code/local Desktop sessions with feature-flag fetching. VS Code opens a task's question form since 2.1.346. Desktop shows a question only while Claude is still replying, except a claude.ai connector's task, answered on a card with Claude Desktop v18.57950.2 or later; otherwise an accepting Elicitation hook is needed to avoid cancellation. claude_desktop_config.json servers get no tasks. In the cloud, eligible claude.ai connectors get tasks in cloud sessions, Anthropic-hosted cloud scheduled tasks, cloud Cowork sessions and new paid-plan claude.ai chats; .mcp.json and plugin servers and self-hosted scheduled tasks do not, and Cowork and scheduled tasks cannot answer a task's question. 2.1.332 accepts server task IDs up to 1,024 characters instead of failing above 128. tasks/list and task notifications remain unused. Verified 2026-12-12.",
+        "Terminal CLI, Agent SDK, and GitHub Actions sessions since 2.1.304; Agent SDK and stream-json runs need CLAUDE_AUTO_BACKGROUND_TASKS=1, and claude -p and Agent SDK sessions cancel a task that asks a question. Polls tasks/get, answers input_required through tasks/update and cancels with tasks/cancel. Interactive terminals also work without feature-flag fetching on cloud providers and gateways. Esc defers a question; Enter in /tasks reopens it. 2.1.331 adds eligible non-fork subagents and VS Code/local Desktop sessions with feature-flag fetching. The 2.1.347 release notes add tasks in forks, in subagents in VS Code and Claude Desktop, and in both apps on Bedrock, Vertex and Foundry, with CLAUDE_CODE_DISABLE_MCP_TASKS=1 to turn them off; the docs do not reflect this yet. VS Code opens a task's question form since 2.1.346. Desktop shows a question only while Claude is still replying, except a claude.ai connector's task, answered on a card with Claude Desktop v18.57950.2 or later; otherwise an accepting Elicitation hook is needed to avoid cancellation. claude_desktop_config.json servers get no tasks. In the cloud, eligible claude.ai connectors get tasks in cloud sessions, Anthropic-hosted cloud scheduled tasks, cloud Cowork sessions and new paid-plan claude.ai chats; .mcp.json and plugin servers and self-hosted scheduled tasks do not, and Cowork and scheduled tasks cannot answer a task's question. 2.1.332 accepts server task IDs up to 1,024 characters instead of failing above 128. tasks/list and task notifications remain unused. Verified 2026-12-15.",
     },
     grok: {
       status: "no",
@@ -527,7 +527,7 @@ export const status = {
       status: "partial",
       evidenceUrl: "https://code.claude.com/docs/en/mcp#use-skills-from-mcp-servers",
       notes:
-        "Public beta since 2.1.331; the 2.1.332 release notes list MCP skills as server:skill in the / menu. Works in terminals (including JetBrains), VS Code and local Desktop sessions with servers on 2026-07-28. Requires a supported model, direct Anthropic access and feature-flag fetching. Pro/Max/Ultra login, API keys, Console login and long-lived tokens are on, though API key, Console and token sign-ins load no claude.ai connectors; Team/Enterprise login needs admin enablement. Cloud sessions, claude -p, remote-control server mode, GitHub Actions, Agent SDK, cloud providers, and Desktop connectors, extensions and claude_desktop_config.json servers are unsupported. Filesystem and plugin skills remain available. Verified 2026-12-12.",
+        "Public beta since 2.1.331; the 2.1.332 release notes list MCP skills as server:skill in the / menu. Works in terminals (including JetBrains), VS Code, local Desktop sessions, and cloud sessions started at claude.ai/code or in the Desktop or mobile app, with servers on 2026-07-28. Requires a supported model; outside cloud providers, also direct Anthropic access and feature-flag fetching. Pro/Max/Ultra login, API keys, Console login and long-lived tokens are on, though API key, Console and token sign-ins load no claude.ai connectors; Team/Enterprise login needs admin enablement. 2.1.347 adds Bedrock, Vertex, Foundry and other cloud providers once an admin sets disableDirectMcpSkills to false. claude -p, remote-control server mode, GitHub Actions, Agent SDK, claude --cloud, Slack, scheduled-task, claude.ai project and self-hosted cloud sessions, and in Desktop claude.ai connectors outside cloud sessions, extensions and claude_desktop_config.json servers are unsupported. Without a cloud provider, a custom ANTHROPIC_BASE_URL, apiKeyHelper or ANTHROPIC_AUTH_TOKEN, HIPAA or zero data retention turn them off; on a cloud provider, a Claude apps gateway or a proxy or LLM gateway endpoint does. Filesystem and plugin skills remain available. Verified 2026-12-15.",
     },
     grok: {
       status: "no",
@@ -567,7 +567,7 @@ export const status = {
       evidenceUrl:
         "https://code.claude.com/docs/en/mcp#authenticate-with-remote-mcp-servers",
       notes:
-        "/mcp or claude mcp login. Discovers CIMD; DCR and pre-configured client id/secret also work. Prompts to re-authenticate when a server asks for more scope mid-call (2.1.288). 2.1.341 changes how sign-in picks its local port; a provider that accepts only one port needs --callback-port. Agent SDK does not open a browser: sign in interactively first to reuse stored OAuth credentials, or pass Authorization.",
+        "/mcp or claude mcp login. Discovers CIMD; DCR and pre-configured client id/secret also work. Prompts to re-authenticate when a server asks for more scope mid-call (2.1.288). 2.1.341 changes how sign-in picks its local port; a provider that accepts only one port needs --callback-port. 2.1.347 makes /logout ask MCP servers to revoke recently used logins where possible and name those it could not revoke, and fixes Re-authenticate in /mcp signing you out of some servers. Agent SDK does not open a browser: sign in interactively first to reuse stored OAuth credentials, or pass Authorization.",
     },
     grok: {
       status: "yes",
@@ -703,6 +703,24 @@ export const timeline = [
 ] satisfies readonly TimelineEvent[];
 
 export const news = [
+  {
+    slug: "claude-code-mcp-tasks-skills-cloud-providers",
+    title: "Claude Code 2.1.347 and 2.1.348 bring MCP tasks and skills to cloud providers",
+    publishedAt: "2026-12-15",
+    sourceName: "Claude Code release notes",
+    sourceUrl: "https://github.com/anthropics/claude-code/releases/tag/v2.1.347",
+    summary:
+      "2.1.347 runs MCP tasks in forks, in subagents in VS Code and Claude Desktop, and in both apps on Bedrock, Vertex and Foundry; CLAUDE_CODE_DISABLE_MCP_TASKS=1 turns them off. Skills from MCP servers (beta) work on Bedrock, Vertex, Foundry and other clouds, except in claude -p, once an admin sets disableDirectMcpSkills to false. /logout asks MCP servers to revoke recently used logins where possible, Re-authenticate in /mcp no longer signs you out of some servers, tools no longer go missing when an HTTP server's first tool list is cut off, and cloud sessions on self-hosted runners show MCP forms and links. 2.1.348 fixes some HTTP servers losing their tools after a short network loss, a 2.1.347 regression, some MCP forms being cancelled after a sign-in or reconnect or staying open after the server cancelled them, and HTTP tool calls timing out after 60 seconds while a form is open. Tasks and Skills over MCP stay Partial.",
+  },
+  {
+    slug: "factory-droid-connectors-and-mcp",
+    title: "Factory Droid 1.33 opens connectors and MCP servers from one place",
+    publishedAt: "2026-12-12",
+    sourceName: "Factory release notes",
+    sourceUrl: "https://docs.factory.com/changelog/release-notes",
+    summary:
+      "Connectors and MCP servers now open from one entry point, and Droid shows a link to connect an app it needs. Statuses stay unchanged.",
+  },
   {
     slug: "factory-droid-mcp-tool-names",
     title: "Factory Droid 1.32 renames MCP tools, and 1.32.1 accepts the old names",
