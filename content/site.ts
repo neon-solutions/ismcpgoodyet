@@ -207,9 +207,9 @@ export const status = {
     },
     "claude-code": {
       status: "yes",
-      evidenceUrl: "https://github.com/anthropics/claude-code/releases/tag/v2.1.348",
+      evidenceUrl: "https://github.com/anthropics/claude-code/releases/tag/v2.1.352",
       notes:
-        "Form or URL dialogs appear automatically. Cloud sessions show a form card (2.1.316). Elicitation hooks and Agent SDK onElicitation can answer without a dialog. 2.1.326 fixes Tab and Shift+Tab navigation between form fields and clears a required field's tick when emptied. 2.1.339 adds forms for MCP input requests to the VS Code extension's new look; 2.1.346 adds URL requests, such as a sign-in page, and forms in the panel's old look. 2.1.348 no longer cancels some forms after a sign-in or reconnect, and HTTP tool calls no longer time out after 60 seconds while a form is open.",
+        "Form or URL dialogs appear automatically. Cloud sessions show a form card (2.1.316). Elicitation hooks and Agent SDK onElicitation can answer without a dialog. 2.1.326 fixes Tab and Shift+Tab navigation between form fields and clears a required field's tick when emptied. 2.1.339 adds forms for MCP input requests to the VS Code extension's new look; 2.1.346 adds URL requests, such as a sign-in page, and forms in the panel's old look. 2.1.348 no longer cancels some forms after a sign-in or reconnect, and HTTP tool calls no longer time out after 60 seconds while a form is open. 2.1.352 keeps a form in a web cloud session when you reload the page or open the session while it waits.",
     },
     grok: {
       status: "yes",
@@ -248,9 +248,9 @@ export const status = {
     "claude-code": {
       status: "partial",
       evidenceUrl:
-        "https://code.claude.com/docs/en/mcp#push-messages-with-channels",
+        "https://code.claude.com/docs/en/mcp#subscribe-to-events-from-an-mcp-server",
       notes:
-        "Research-preview Channels push messages into a running session via claude/channel and --channels. Requires Anthropic auth; Team/Enterprise and managed Console orgs need admin enablement. On the v2 runtime, channel servers must use the earlier handshake: 2026-07-28 servers cannot register. No io.modelcontextprotocol/events support documented as of 2026-11-18.",
+        "2.1.349 adds subscriptions to MCP events as an opt-in public beta: CLAUDE_CODE_EXPERIMENTAL_MCP_EVENTS=1 with a Pro, Max or Ultra claude.ai sign-in, Code Mode off, feature-flag fetching on, no LLM gateway, a model that supports auto mode, and an HTTP or stdio server on 2026-07-28 added to Claude Code; claude.ai connectors are not supported yet, and bypassPermissions and dontAsk cannot subscribe. Claude subscribes after a permission prompt and starts working when an event arrives; /tasks stops a subscription. The docs name a local interactive terminal session; 2.1.352 stops subscriptions ending after 30 minutes in Remote Control, VS Code and Claude Desktop sessions. Delivery modes are not documented. Research-preview Channels also push messages via claude/channel and --channels; they require Anthropic auth, Team/Enterprise and managed Console orgs need admin enablement, and on the v2 runtime channel servers must use the earlier handshake. Verified 2026-12-18.",
     },
     grok: {
       status: "no",
@@ -382,7 +382,7 @@ export const status = {
       evidenceUrl:
         "https://github.com/anomalyco/opencode/releases/tag/v2.4.5",
       notes:
-        "Under default Code Mode (2.2) the prompt gets a tool catalog, and search(...) returns signatures for tools it omits. Since 2.4.5 the catalog lists only each namespace with its tool count, plus pinned tools. Servers with codemode: false still load full schemas.",
+        "Under default Code Mode (2.2) the prompt gets a tool catalog, and search(...) returns signatures for tools it omits. Since 2.4.5 the catalog lists only each namespace with its tool count, plus pinned tools. 2.6.0 stops cutting MCP tool descriptions at 2,048 characters. Servers with codemode: false still load full schemas.",
     },
     "factory-droid": {
       status: "yes",
@@ -500,7 +500,7 @@ export const status = {
       status: "partial",
       evidenceUrl: "https://github.com/anomalyco/opencode/pull/68890",
       notes:
-        "2.5.0 renders Apps in the desktop app behind the experimental mcp_apps flag, off in releases: opt in with experimental.mcp_apps: true, OPENCODE_FLAGS=mcp_apps, or Settings > Experimental. Views run in a sandboxed frame, can call tools their server opens to the app through the session's permission checks, show for tools called from Code Mode, and can move to the side panel; app-only tools are hidden from the model, and since 2.5.1 so are ui:// resources. The TUI, ACP, opencode run and web show the text result.",
+        "2.5.0 renders Apps in the desktop app behind the experimental mcp_apps flag, off in releases: opt in with experimental.mcp_apps: true, OPENCODE_FLAGS=mcp_apps, or Settings > Experimental. Views run in a sandboxed frame, can call tools their server opens to the app through the session's permission checks, show for tools called from Code Mode, and can move to the side panel; app-only tools are hidden from the model, and since 2.5.1 so are ui:// resources. 2.6.0's native desktop app shipped without it; 2.6.3 (Dec 17) restores it behind the same flag. The TUI, ACP, opencode run and web show the text result.",
     },
     "factory-droid": {
       status: "no",
@@ -536,11 +536,10 @@ export const status = {
         "The TUI loads skills from .grok/skills, ~/.grok/skills, ~/.agents/skills, plugins, and [skills] paths. No skills/list, skill://, or io.modelcontextprotocol/skills.",
     },
     opencode: {
-      status: "partial",
-      evidenceUrl:
-        "https://github.com/anomalyco/opencode/pull/67384",
+      status: "yes",
+      evidenceUrl: "https://opencode.ai/docs/skills#mcp-skills",
       notes:
-        "2.4.2 loads skills from servers that offer io.modelcontextprotocol/skills as <server>:<skill>, behind the experimental mcp_skills flag. Flags are off in releases; opt in with experimental.mcp_skills: true or OPENCODE_FLAGS=mcp_skills. A server that offers skills no longer has its instructions included. 2.4.3 asked before loading an MCP skill, once per skill version; 2.4.4 loads them without asking by default, and a skill rule for *@sha256:* set to ask restores the per-version prompt. The skills docs do not cover it. Skills from .opencode/skills on disk remain.",
+        "Since 2.6.0, skills from servers that offer io.modelcontextprotocol/skills load as <server>:<skill> in every build; the mcp_skills flag is removed and a leftover setting is ignored. They are advertised and loaded like other skills, without a prompt; nothing is read until a skill or one of its files is used, and each file is checked against the size and digest the server listed. A skill rule for *@sha256:* set to ask prompts once per skill version, and a managed skill.use policy blocks them. A server that offers skills does not have its instructions included. 2.6.0 also retries transient MCP resource reads up to twice. Skills from .opencode/skills on disk remain. Verified 2026-12-18.",
     },
     "factory-droid": {
       status: "no",
@@ -552,9 +551,9 @@ export const status = {
   oauth: {
     codex: {
       status: "yes",
-      evidenceUrl: "https://github.com/openai/codex/releases/tag/rust-v0.171.0",
+      evidenceUrl: "https://github.com/openai/codex/releases/tag/rust-v0.179.0",
       notes:
-        "codex mcp login opens a browser; /mcp login <name> does it from the TUI (0.161.0). Remote servers default to auth=oauth. Registration auto prefers CIMD, falls back to DCR. --oauth-client-secret for pre-registered clients (0.158.0). 0.164.0 adds enterprise-managed authorization and requests the resource's scopes, not the authorization server's full list. 0.170.0 fixes credential races during cancellation, login, and logout. 0.171.0 supports enterprise identity providers that issue ID tokens without refresh tokens.",
+        "codex mcp login opens a browser; /mcp login <name> does it from the TUI (0.161.0). Remote servers default to auth=oauth. Registration auto prefers CIMD, falls back to DCR. --oauth-client-secret for pre-registered clients (0.158.0). 0.164.0 adds enterprise-managed authorization and requests the resource's scopes, not the authorization server's full list. 0.170.0 fixes credential races during cancellation, login, and logout. 0.171.0 supports enterprise identity providers that issue ID tokens without refresh tokens. 0.179.0 autocompletes server names in /mcp login and keeps IPv6 loopback addresses and explicit ports in OAuth callback URLs.",
     },
     cursor: {
       status: "yes",
@@ -567,7 +566,7 @@ export const status = {
       evidenceUrl:
         "https://code.claude.com/docs/en/mcp#authenticate-with-remote-mcp-servers",
       notes:
-        "/mcp or claude mcp login. Discovers CIMD; DCR and pre-configured client id/secret also work. Prompts to re-authenticate when a server asks for more scope mid-call (2.1.288). 2.1.341 changes how sign-in picks its local port; a provider that accepts only one port needs --callback-port. 2.1.347 makes /logout ask MCP servers to revoke recently used logins where possible and name those it could not revoke, and fixes Re-authenticate in /mcp signing you out of some servers. Agent SDK does not open a browser: sign in interactively first to reuse stored OAuth credentials, or pass Authorization.",
+        "/mcp or claude mcp login. Discovers CIMD; DCR and pre-configured client id/secret also work. Prompts to re-authenticate when a server asks for more scope mid-call (2.1.288). 2.1.341 changes how sign-in picks its local port; a provider that accepts only one port needs --callback-port. 2.1.347 makes /logout ask MCP servers to revoke recently used logins where possible and name those it could not revoke, and fixes Re-authenticate in /mcp signing you out of some servers. 2.1.349 prompts to sign in when a server or claude.ai connector asks for authentication during a tool call, and asks for the scope the server names. 2.1.352 removes the experimental XAA sign-in; those servers use normal OAuth in /mcp. Agent SDK does not open a browser: sign in interactively first to reuse stored OAuth credentials, or pass Authorization.",
     },
     grok: {
       status: "yes",
@@ -577,9 +576,9 @@ export const status = {
     },
     opencode: {
       status: "yes",
-      evidenceUrl: "https://github.com/anomalyco/opencode/releases/tag/v2.4.3",
+      evidenceUrl: "https://github.com/anomalyco/opencode/releases/tag/v2.6.4",
       notes:
-        "Automatic for remote servers. Uses a pre-registered client, then CIMD, then DCR (2.2). opencode mcp auth / list / logout. 2.2.7 keeps rotating-token logins across concurrent refreshes and temporary token-endpoint failures. 2.3.0 fixes refreshes and localhost redirects when a server rewrites 127.0.0.1. 2.4.2 fixes sign-in to servers whose URL has a query string, such as the AWS MCP Server. 2.4.3 sends the granted scopes when refreshing tokens, fixing Microsoft Entra, and requests refresh tokens from Google.",
+        "Automatic for remote servers. Uses a pre-registered client, then CIMD, then DCR (2.2). opencode mcp auth / list / logout. 2.2.7 keeps rotating-token logins across concurrent refreshes and temporary token-endpoint failures. 2.3.0 fixes refreshes and localhost redirects when a server rewrites 127.0.0.1. 2.4.2 fixes sign-in to servers whose URL has a query string, such as the AWS MCP Server. 2.4.3 sends the granted scopes when refreshing tokens, fixing Microsoft Entra, and requests refresh tokens from Google. 2.6.4 accepts Microsoft Entra multi-tenant issuer templates, so Entra-backed servers sign in.",
     },
     "factory-droid": {
       status: "yes",
@@ -599,14 +598,14 @@ export const status = {
       status: "yes",
       evidenceUrl: "https://cursor.com/changelog/auto-review",
       notes:
-        "Auto-review classifier plus mcpAllowlist. MCP follows Run Modes. Tools the server marks as requiring confirmation always prompt under Auto-review. Desktop 3.33 (Dec 9): Always Run for a tool also approves its requests already waiting. Legacy Cursor CLI: approvalMode, /auto-review, --approve-mcps.",
+        "Auto-review classifier plus mcpAllowlist. MCP follows Run Modes. Tools the server marks as requiring confirmation always prompt under Auto-review. Desktop 3.33 (Dec 9): Always Run for a tool also approves its requests already waiting. Desktop 3.35 (Dec 16): a repository's MCP settings can't start commands you haven't approved, and a plugin can't run MCP servers its listing doesn't show. Legacy Cursor CLI: approvalMode, /auto-review, --approve-mcps.",
     },
     "claude-code": {
       status: "yes",
       evidenceUrl:
         "https://code.claude.com/docs/en/agent-sdk/permissions#permission-modes",
       notes:
-        "default prompts for unmatched MCP calls. allowedTools pre-approves. acceptEdits does not auto-approve MCP. anthropic/requiresUserInteraction forces a prompt. Since 2.1.341, tools without their own setting on a claude.ai connector your organization limits ask before every use, except in the desktop app's local and SSH sessions, which apply ordinary permission rules.",
+        "default prompts for unmatched MCP calls. allowedTools pre-approves. acceptEdits does not auto-approve MCP. anthropic/requiresUserInteraction forces a prompt. Since 2.1.341, tools without their own setting on a claude.ai connector your organization limits ask before every use, except in the desktop app's local and SSH sessions, which apply ordinary permission rules. 2.1.352 accepts deny and ask rules on one parameter of an MCP tool in settings files, such as mcp__github__create_pull_request(repo:acme*); the permissions docs still say settings files skip them.",
     },
     grok: {
       status: "yes",
@@ -700,9 +699,55 @@ export const timeline = [
     title: "Cursor is now Grok Build",
     href: "https://grok.com/news/cursor-is-now-grok-build",
   },
+  {
+    date: "2026-12-16",
+    title: "Claude Code subscribes to MCP events in beta",
+    href: "https://code.claude.com/docs/en/mcp#subscribe-to-events-from-an-mcp-server",
+  },
+  {
+    date: "2026-12-17",
+    title: "OpenCode 2.6 loads skills from MCP servers by default",
+    href: "https://opencode.ai/docs/skills#mcp-skills",
+  },
 ] satisfies readonly TimelineEvent[];
 
 export const news = [
+  {
+    slug: "opencode-mcp-skills-default",
+    title: "OpenCode 2.6 loads skills from MCP servers by default",
+    publishedAt: "2026-12-17",
+    sourceName: "OpenCode release notes",
+    sourceUrl: "https://github.com/anomalyco/opencode/releases/tag/v2.6.0",
+    summary:
+      "2.6.0 removes the mcp_skills flag: servers that offer io.modelcontextprotocol/skills add their skills as <server>:<skill> in every build, and the skills docs now cover them, including a per-version ask rule and a managed skill.use policy to block them. Skills over MCP moves from Partial to Yes. The same release retries transient MCP resource reads, stops cutting MCP tool descriptions at 2,048 characters, and reconnects remote servers that answer 404 during a restart. Its new native desktop app shipped without MCP Apps; 2.6.3 restores them behind the mcp_apps flag and keeps late MCP responses from showing as disconnect errors. 2.6.4 signs in to Microsoft Entra-backed MCP servers with multi-tenant issuers.",
+  },
+  {
+    slug: "codex-mcp-http-startup-retry",
+    title: "Codex 0.179 restores MCP tools after temporary HTTP startup failures",
+    publishedAt: "2026-12-17",
+    sourceName: "Codex release notes",
+    sourceUrl: "https://github.com/openai/codex/releases/tag/rust-v0.179.0",
+    summary:
+      "MCP tools come back on later turns after an HTTP server fails to start for a moment, /mcp login autocompletes server names, and OAuth callbacks keep IPv6 loopback addresses and explicit ports. 0.178.0 stops child processes left behind by local MCP servers on Unix and lets you choose a custom MCP footer from /statusline. Statuses stay unchanged.",
+  },
+  {
+    slug: "claude-code-mcp-events-beta",
+    title: "Claude Code 2.1.349 to 2.1.352 add MCP event subscriptions in beta",
+    publishedAt: "2026-12-17",
+    sourceName: "Claude Code release notes",
+    sourceUrl: "https://github.com/anthropics/claude-code/releases/tag/v2.1.349",
+    summary:
+      "2.1.349 lets Claude subscribe to events from MCP servers on 2026-07-28, such as a finished build, and start working when one arrives. It is an opt-in public beta on Pro, Max and Ultra: start with CLAUDE_CODE_EXPERIMENTAL_MCP_EVENTS=1, keep Code Mode off, and use a server you added to Claude Code, since claude.ai connectors are not supported yet. 2.1.349 also prompts to sign in when a server asks for authentication during a tool call and keeps a server's other tools when one is malformed on cloud providers, with API keys, or on the newest MCP protocol. 2.1.352 stops subscriptions ending after 30 minutes in Remote Control, VS Code and Claude Desktop sessions, accepts deny and ask rules on one MCP tool parameter in settings files, lists .mcp.json servers waiting for approval in /mcp, and removes the experimental XAA sign-in. Push events stays Partial.",
+  },
+  {
+    slug: "grok-build-desktop-mcp-recovery",
+    title: "Grok Build Desktop 3.35 restarts failed MCP servers on its own",
+    publishedAt: "2026-12-16",
+    sourceName: "Grok Build changelog",
+    sourceUrl: "https://grok.com/product/build/changelog",
+    summary:
+      "In the desktop app, formerly Cursor, a server that fails to start is restarted after a growing wait, Retry reloads only the failing server, a call no longer waits for slower servers to list their tools, and a server that can't start says what went wrong. A plugin's MCP servers work in SSH projects, a repository's MCP settings can't start commands you haven't approved, and a plugin can't run MCP servers its listing doesn't show. Statuses stay unchanged.",
+  },
   {
     slug: "claude-code-mcp-tasks-skills-cloud-providers",
     title: "Claude Code 2.1.347 and 2.1.348 bring MCP tasks and skills to cloud providers",
