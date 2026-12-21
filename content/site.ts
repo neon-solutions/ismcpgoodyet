@@ -207,9 +207,9 @@ export const status = {
     },
     "claude-code": {
       status: "yes",
-      evidenceUrl: "https://github.com/anthropics/claude-code/releases/tag/v2.1.352",
+      evidenceUrl: "https://github.com/anthropics/claude-code/releases/tag/v2.1.353",
       notes:
-        "Form or URL dialogs appear automatically. Cloud sessions show a form card (2.1.316). Elicitation hooks and Agent SDK onElicitation can answer without a dialog. 2.1.326 fixes Tab and Shift+Tab navigation between form fields and clears a required field's tick when emptied. 2.1.339 adds forms for MCP input requests to the VS Code extension's new look; 2.1.346 adds URL requests, such as a sign-in page, and forms in the panel's old look. 2.1.348 no longer cancels some forms after a sign-in or reconnect, and HTTP tool calls no longer time out after 60 seconds while a form is open. 2.1.352 keeps a form in a web cloud session when you reload the page or open the session while it waits.",
+        "Form or URL dialogs appear automatically. Cloud sessions show a form card (2.1.316). Elicitation hooks and Agent SDK onElicitation can answer without a dialog. 2.1.326 fixes Tab and Shift+Tab navigation between form fields and clears a required field's tick when emptied. 2.1.339 adds forms for MCP input requests to the VS Code extension's new look; 2.1.346 adds URL requests, such as a sign-in page, and forms in the panel's old look. 2.1.348 no longer cancels some forms after a sign-in or reconnect, and HTTP tool calls no longer time out after 60 seconds while a form is open. 2.1.352 keeps a form in a web cloud session when you reload the page or open the session while it waits. 2.1.353 fixes MCP tool calls failing while waiting for you to answer a server's question.",
     },
     grok: {
       status: "yes",
@@ -527,7 +527,7 @@ export const status = {
       status: "partial",
       evidenceUrl: "https://code.claude.com/docs/en/mcp#use-skills-from-mcp-servers",
       notes:
-        "Public beta since 2.1.331; the 2.1.332 release notes list MCP skills as server:skill in the / menu. Works in terminals (including JetBrains), VS Code, local Desktop sessions, and cloud sessions started at claude.ai/code or in the Desktop or mobile app, with servers on 2026-07-28. Requires a supported model; outside cloud providers, also direct Anthropic access and feature-flag fetching. Pro/Max/Ultra login, API keys, Console login and long-lived tokens are on, though API key, Console and token sign-ins load no claude.ai connectors; Team/Enterprise login needs admin enablement. 2.1.347 adds Bedrock, Vertex, Foundry and other cloud providers once an admin sets disableDirectMcpSkills to false. claude -p, remote-control server mode, GitHub Actions, Agent SDK, claude --cloud, Slack, scheduled-task, claude.ai project and self-hosted cloud sessions, and in Desktop claude.ai connectors outside cloud sessions, extensions and claude_desktop_config.json servers are unsupported. Without a cloud provider, a custom ANTHROPIC_BASE_URL, apiKeyHelper or ANTHROPIC_AUTH_TOKEN, HIPAA or zero data retention turn them off; on a cloud provider, a Claude apps gateway or a proxy or LLM gateway endpoint does. Filesystem and plugin skills remain available. Verified 2026-12-15.",
+        "Generally available since 2.1.353 (Dec 18), after a public beta from 2.1.331; the 2.1.332 release notes list MCP skills as server:skill in the / menu. Works in terminals (including JetBrains), VS Code, local Desktop sessions, and cloud sessions started at claude.ai/code or in the Desktop or mobile app, with servers on 2026-07-28. Requires a supported model; outside cloud providers, also direct Anthropic access and feature-flag fetching. Pro/Max/Ultra login, API keys, Console login and long-lived tokens are on, though API key, Console and token sign-ins load no claude.ai connectors; Team/Enterprise login needs admin enablement until it turns on by default on January 21, 2027. 2.1.347 adds Bedrock, Vertex, Foundry and other cloud providers once an admin sets disableDirectMcpSkills to false. claude -p, GitHub Actions, Agent SDK, claude --cloud, Slack, scheduled-task, claude.ai project and self-hosted cloud sessions are unsupported, as is remote-control server mode on Team/Enterprise, before 2.1.349, or for sessions not started at claude.ai/code or in the apps. In Desktop, claude.ai connectors in SSH and WSL sessions, extensions and claude_desktop_config.json servers are unsupported. Without a cloud provider, a custom ANTHROPIC_BASE_URL, apiKeyHelper or ANTHROPIC_AUTH_TOKEN, HIPAA, or zero data retention in cloud sessions turn them off, and customer-managed encryption keys can block connector skills in Desktop and cloud sessions; on a cloud provider, a Claude apps gateway or a proxy or LLM gateway endpoint does. Filesystem and plugin skills remain available. Verified 2026-12-21.",
     },
     grok: {
       status: "no",
@@ -563,10 +563,9 @@ export const status = {
     },
     "claude-code": {
       status: "yes",
-      evidenceUrl:
-        "https://code.claude.com/docs/en/mcp#authenticate-with-remote-mcp-servers",
+      evidenceUrl: "https://github.com/anthropics/claude-code/releases/tag/v2.1.354",
       notes:
-        "/mcp or claude mcp login. Discovers CIMD; DCR and pre-configured client id/secret also work. Prompts to re-authenticate when a server asks for more scope mid-call (2.1.288). 2.1.341 changes how sign-in picks its local port; a provider that accepts only one port needs --callback-port. 2.1.347 makes /logout ask MCP servers to revoke recently used logins where possible and name those it could not revoke, and fixes Re-authenticate in /mcp signing you out of some servers. 2.1.349 prompts to sign in when a server or claude.ai connector asks for authentication during a tool call, and asks for the scope the server names. 2.1.352 removes the experimental XAA sign-in; those servers use normal OAuth in /mcp. Agent SDK does not open a browser: sign in interactively first to reuse stored OAuth credentials, or pass Authorization.",
+        "/mcp or claude mcp login. Discovers CIMD; DCR and pre-configured client id/secret also work. Prompts to re-authenticate when a server asks for more scope mid-call (2.1.288). 2.1.341 changes how sign-in picks its local port; a provider that accepts only one port needs --callback-port. 2.1.347 makes /logout ask MCP servers to revoke recently used logins where possible and name those it could not revoke, and fixes Re-authenticate in /mcp signing you out of some servers. 2.1.349 prompts to sign in when a server or claude.ai connector asks for authentication during a tool call, and asks for the scope the server names. 2.1.352 removes the experimental XAA sign-in; those servers use normal OAuth in /mcp. 2.1.354 fixes sign-in to some Microsoft Entra ID servers, claude mcp login without a terminal signing you out, and raw HTML shown when a server answers client registration with an error page. Agent SDK does not open a browser: sign in interactively first to reuse stored OAuth credentials, or pass Authorization.",
     },
     grok: {
       status: "yes",
@@ -576,9 +575,9 @@ export const status = {
     },
     opencode: {
       status: "yes",
-      evidenceUrl: "https://github.com/anomalyco/opencode/releases/tag/v2.6.4",
+      evidenceUrl: "https://github.com/anomalyco/opencode/releases/tag/v2.6.5",
       notes:
-        "Automatic for remote servers. Uses a pre-registered client, then CIMD, then DCR (2.2). opencode mcp auth / list / logout. 2.2.7 keeps rotating-token logins across concurrent refreshes and temporary token-endpoint failures. 2.3.0 fixes refreshes and localhost redirects when a server rewrites 127.0.0.1. 2.4.2 fixes sign-in to servers whose URL has a query string, such as the AWS MCP Server. 2.4.3 sends the granted scopes when refreshing tokens, fixing Microsoft Entra, and requests refresh tokens from Google. 2.6.4 accepts Microsoft Entra multi-tenant issuer templates, so Entra-backed servers sign in.",
+        "Automatic for remote servers. Uses a pre-registered client, then CIMD, then DCR (2.2). opencode mcp auth / list / logout. 2.2.7 keeps rotating-token logins across concurrent refreshes and temporary token-endpoint failures. 2.3.0 fixes refreshes and localhost redirects when a server rewrites 127.0.0.1. 2.4.2 fixes sign-in to servers whose URL has a query string, such as the AWS MCP Server. 2.4.3 sends the granted scopes when refreshing tokens, fixing Microsoft Entra, and requests refresh tokens from Google. 2.6.4 accepts Microsoft Entra multi-tenant issuer templates, so Entra-backed servers sign in. 2.6.5 sends a server's configured headers on same-origin OAuth requests.",
     },
     "factory-droid": {
       status: "yes",
@@ -709,9 +708,32 @@ export const timeline = [
     title: "OpenCode 2.6 loads skills from MCP servers by default",
     href: "https://opencode.ai/docs/skills#mcp-skills",
   },
+  {
+    date: "2026-12-18",
+    title: "Claude Code makes skills from MCP servers generally available",
+    href: "https://github.com/anthropics/claude-code/releases/tag/v2.1.353",
+  },
 ] satisfies readonly TimelineEvent[];
 
 export const news = [
+  {
+    slug: "claude-code-mcp-sign-in-fixes-2-1-354",
+    title: "Claude Code 2.1.354 fixes Microsoft Entra MCP sign-in",
+    publishedAt: "2026-12-21",
+    sourceName: "Claude Code release notes",
+    sourceUrl: "https://github.com/anthropics/claude-code/releases/tag/v2.1.354",
+    summary:
+      "Sign-in works for some MCP servers that use Microsoft Entra ID, claude mcp login no longer signs you out when run without a terminal, such as in CI, and /mcp says what to check instead of showing raw HTML when a server answers client registration with an error page. MCP sign-ins that Claude starts finish from the browser again, without the confirmation 2.1.353 added. In the terminal, VS Code and the desktop app, Claude can send local files to connectors that support it and save files they offer, in beta; Team and Enterprise owners turn on file transfers. Statuses stay unchanged.",
+  },
+  {
+    slug: "claude-code-mcp-skills-ga",
+    title: "Claude Code 2.1.353 makes skills from MCP servers generally available",
+    publishedAt: "2026-12-18",
+    sourceName: "Claude Code release notes",
+    sourceUrl: "https://github.com/anthropics/claude-code/releases/tag/v2.1.353",
+    summary:
+      "Skills from MCP servers leave public beta. They are on for Pro, Max and Ultra sign-ins and API keys, and the docs say they turn on by default for Team and Enterprise on January 21, 2027; claude -p, GitHub Actions and the Agent SDK still don't get them, so Skills over MCP stays Partial. The release also reconnects HTTP servers that answer \"Invalid session ID\" after a restart, stops tool calls failing when only a server's notification stream dropped or while you answer its question, and stops missing tool list changes during a call.",
+  },
   {
     slug: "opencode-mcp-skills-default",
     title: "OpenCode 2.6 loads skills from MCP servers by default",
