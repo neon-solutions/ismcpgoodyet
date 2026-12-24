@@ -274,10 +274,10 @@ export const status = {
   },
   tasks: {
     codex: {
-      status: "no",
-      evidenceUrl: "https://learn.chatgpt.com/docs/extend/mcp?surface=cli",
+      status: "partial",
+      evidenceUrl: "https://github.com/openai/codex/releases/tag/rust-v0.180.0",
       notes:
-        "Codex MCP docs cover stdio, Streamable HTTP, tools, OAuth, and approval_mode. No Tasks extension, tasks/get, or io.modelcontextprotocol/tasks.",
+        "0.180.0 follows a tool call that returns a task when the server offers io.modelcontextprotocol/tasks on 2026-07-28: polls tasks/get, answers input requests through tasks/update, cancels the task when the call is dropped, and shows live progress in the TUI and codex exec. Eligible stdio servers negotiate 2026-07-28 by default; HTTP servers stay on 2025-06-18 unless you opt in with mcp_2026_07_28. The MCP docs do not mention tasks, and tasks/list is unused.",
     },
     cursor: {
       status: "no",
@@ -575,15 +575,15 @@ export const status = {
     },
     opencode: {
       status: "yes",
-      evidenceUrl: "https://github.com/anomalyco/opencode/releases/tag/v2.6.5",
+      evidenceUrl: "https://github.com/anomalyco/opencode/releases/tag/v2.6.7",
       notes:
-        "Automatic for remote servers. Uses a pre-registered client, then CIMD, then DCR (2.2). opencode mcp auth / list / logout. 2.2.7 keeps rotating-token logins across concurrent refreshes and temporary token-endpoint failures. 2.3.0 fixes refreshes and localhost redirects when a server rewrites 127.0.0.1. 2.4.2 fixes sign-in to servers whose URL has a query string, such as the AWS MCP Server. 2.4.3 sends the granted scopes when refreshing tokens, fixing Microsoft Entra, and requests refresh tokens from Google. 2.6.4 accepts Microsoft Entra multi-tenant issuer templates, so Entra-backed servers sign in. 2.6.5 sends a server's configured headers on same-origin OAuth requests.",
+        "Automatic for remote servers. Uses a pre-registered client, then CIMD, then DCR (2.2). opencode mcp auth / list / logout. 2.2.7 keeps rotating-token logins across concurrent refreshes and temporary token-endpoint failures. 2.3.0 fixes refreshes and localhost redirects when a server rewrites 127.0.0.1. 2.4.2 fixes sign-in to servers whose URL has a query string, such as the AWS MCP Server. 2.4.3 sends the granted scopes when refreshing tokens, fixing Microsoft Entra, and requests refresh tokens from Google. 2.6.4 accepts Microsoft Entra multi-tenant issuer templates, so Entra-backed servers sign in. 2.6.5 sends a server's configured headers on same-origin OAuth requests. 2.6.7 keeps MCP sign-ins on refresh: it drops a refused credential after a 401 and retries invalid_scope without a scope; the desktop app adds Sign out for signed-in servers.",
     },
     "factory-droid": {
       status: "yes",
       evidenceUrl: "https://docs.factory.com/changelog/release-notes",
       notes:
-        "Remote servers sign in from /mcp in a browser. droid mcp auth signs in to enabled, policy-allowed HTTP/SSE servers that need authentication, one at a time. Uses CIMD when supported or DCR. Pre-registered oauth.clientId/clientSecret require authorizationServerIssuer. Tokens in the system keyring or a fallback file. Adding a server from a session on another computer signs in through your browser (1.3.0). 1.16.0 makes authorization links clickable in MCP views and command output. 1.19.0 adds a per-server option to skip forced consent when it blocks sign-in. 1.21.0 lets a server use a localhost sign-in callback instead of a loopback address.",
+        "Remote servers sign in from /mcp in a browser. droid mcp auth signs in to enabled, policy-allowed HTTP/SSE servers that need authentication, one at a time. Uses CIMD when supported or DCR. Pre-registered oauth.clientId/clientSecret require authorizationServerIssuer. Tokens in the system keyring or a fallback file. Adding a server from a session on another computer signs in through your browser (1.3.0). 1.16.0 makes authorization links clickable in MCP views and command output. 1.19.0 adds a per-server option to skip forced consent when it blocks sign-in. 1.21.0 lets a server use a localhost sign-in callback instead of a loopback address. 1.34.0 adds Sign in again to a connected server's menu. 1.41.0 registers only the callback addresses a sign-in needs.",
     },
   },
   approvals: {
@@ -713,9 +713,41 @@ export const timeline = [
     title: "Claude Code makes skills from MCP servers generally available",
     href: "https://github.com/anthropics/claude-code/releases/tag/v2.1.353",
   },
+  {
+    date: "2026-12-22",
+    title: "Codex 0.180 follows MCP tasks to completion",
+    href: "https://github.com/openai/codex/releases/tag/rust-v0.180.0",
+  },
 ] satisfies readonly TimelineEvent[];
 
 export const news = [
+  {
+    slug: "factory-droid-mcp-fixes-1-41",
+    title: "Factory Droid 1.34 to 1.41 keep MCP servers connected and explain blocks",
+    publishedAt: "2026-12-23",
+    sourceName: "Factory release notes",
+    sourceUrl: "https://docs.factory.com/changelog/release-notes",
+    summary:
+      "1.34.0 lets a tool call ride out a short MCP server restart, keeps a server connected after one of its tools returns an error, names a configured tool that no server offers, and adds Sign in again to a connected server's menu. 1.38.0 shows the arguments an MCP tool call would send on approval cards in the app, stops starting a responsive stdio server twice, and lets the SDK read and edit MCP server settings without a session. 1.39.0 reports a server blocked by a network gateway instead of asking you to sign in, and 1.41.0 registers only the callback addresses an MCP sign-in needs. Statuses stay unchanged.",
+  },
+  {
+    slug: "codex-mcp-tasks",
+    title: "Codex 0.180 follows long-running MCP tasks to completion",
+    publishedAt: "2026-12-22",
+    sourceName: "Codex release notes",
+    sourceUrl: "https://github.com/openai/codex/releases/tag/rust-v0.180.0",
+    summary:
+      "When a server on 2026-07-28 accepts a tool call as a task, Codex polls it until it finishes, answers the server's input requests, cancels the task if the call is dropped, and shows live progress in the TUI and codex exec. Eligible stdio servers negotiate 2026-07-28 by default, while HTTP servers need mcp_2026_07_28, so Tasks moves from No to Partial. The release also adds an opt-in mcp_direct_call_mixed_output feature that sends a direct MCP call's structured JSON followed by its content blocks.",
+  },
+  {
+    slug: "opencode-mcp-oauth-refresh-2-6-7",
+    title: "OpenCode 2.6.7 keeps MCP sign-ins through token refresh",
+    publishedAt: "2026-12-22",
+    sourceName: "OpenCode release notes",
+    sourceUrl: "https://github.com/anomalyco/opencode/releases/tag/v2.6.7",
+    summary:
+      "MCP OAuth sessions survive a refresh: a credential refused with a 401 is dropped in place, invalid_scope errors retry without a scope, and no new refresh starts while a connection closes. The desktop app adds Sign out for signed-in MCP servers, shows MCP arguments in permission prompts, and stops retrying MCP connections for missing locations. Statuses stay unchanged.",
+  },
   {
     slug: "claude-code-mcp-sign-in-fixes-2-1-354",
     title: "Claude Code 2.1.354 fixes Microsoft Entra MCP sign-in",
