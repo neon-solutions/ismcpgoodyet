@@ -180,9 +180,9 @@ export const status = {
     },
     opencode: {
       status: "yes",
-      evidenceUrl: "https://github.com/anomalyco/opencode/releases/tag/v2.5.0",
+      evidenceUrl: "https://github.com/anomalyco/opencode/releases/tag/v2.7.0",
       notes:
-        "2.4 defaults local and remote servers to auto: probes server/discover for 2026-07-28, then falls back to the legacy handshake. Stdio servers that exit on the probe are restarted once on legacy; HTTP probe timeouts and, since 2.4.3, HTTP 5xx probe errors also retry on legacy. protocol: legacy remains an escape hatch. pool shares 2026-07-28 connections across directories with equivalent configs; since 2.5.0 it is on by default for remote servers (pool: false opts out) and stays opt-in for local ones. OpenCode 2.2 required protocol opt-in; OpenCode 1 still uses initialize.",
+        "2.4 defaults local and remote servers to auto: probes server/discover for 2026-07-28, then falls back to the legacy handshake. Stdio servers that exit on the probe are restarted once on legacy; HTTP probe timeouts and, since 2.4.3, HTTP 5xx probe errors also retry on legacy. 2.7.0 restarts a stdio server on legacy when it rejects the fallback initialize after a late probe reply, and retries a pinned protocol once. protocol: legacy remains an escape hatch. pool shares 2026-07-28 connections across directories with equivalent configs; since 2.5.0 it is on by default for remote servers (pool: false opts out) and stays opt-in for local ones. OpenCode 2.2 required protocol opt-in; OpenCode 1 still uses initialize.",
     },
     "factory-droid": {
       status: "no",
@@ -261,9 +261,9 @@ export const status = {
     opencode: {
       status: "partial",
       evidenceUrl:
-        "https://github.com/anomalyco/opencode/releases/tag/v2.4.3",
+        "https://github.com/anomalyco/opencode/releases/tag/v2.7.0",
       notes:
-        "2.4 ships Events Beta push delivery on 2026-07-28 with argument checks, heartbeats and reconnects. Event-triggered automations can send a prompt or run Code Mode or a shell command. mcp_events is removed; automations are on by default and automations: false disables watches. 2.4.2 keeps automations running after a failed run. 2.4.3 adds a Desktop Automations view to pause, resume, or delete event-driven automations. Poll and webhook delivery are absent. The 2.4.3 client API still labels Events experimental, so support stays Partial.",
+        "2.4 ships Events Beta push delivery on 2026-07-28 with argument checks, heartbeats and reconnects. Event-triggered automations can send a prompt or run Code Mode or a shell command. mcp_events is removed; automations are on by default and automations: false disables watches. 2.4.2 keeps automations running after a failed run. 2.4.3 adds a Desktop Automations view to pause, resume, or delete event-driven automations. 2.7.0 falls back to poll delivery for event types that don't offer push. Webhook-only events are still rejected, and the 2.7.0 API still marks event automations experimental, so support stays Partial.",
     },
     "factory-droid": {
       status: "no",
@@ -401,7 +401,7 @@ export const status = {
       status: "yes",
       evidenceUrl: "https://cursor.com/docs/release-notes/ide",
       notes:
-        "Customize > MCPs toggles a server. Click a tool name in the chat tools list to turn it off. Legacy Cursor CLI: agent mcp enable|disable and permissions.deny Mcp(server:tool). Team admins can limit a URL server's tools from its detail dialog. IDE 3.30 team allowlist URL rules match scheme, host, port and path, including wildcards and hosts with a trailing dot. IDE 3.31 (Nov 20) shows per-surface admin limits on each server and tool, and a team deny rule for a URL also blocks the same endpoint with a query string, extra slashes, or the other of http and https. Verified 2026-11-27.",
+        "Customize > MCPs toggles a server. Click a tool name in the chat tools list to turn it off. Legacy Cursor CLI: agent mcp enable|disable and permissions.deny Mcp(server:tool). Team admins can limit a URL server's tools from its detail dialog. IDE 3.30 team allowlist URL rules match scheme, host, port and path, including wildcards and hosts with a trailing dot. IDE 3.31 (Nov 20) shows per-surface admin limits on each server and tool, and a team deny rule for a URL also blocks the same endpoint with a query string, extra slashes, or the other of http and https. Verified 2026-11-27. Desktop 3.36 (Dec 23) team deny rules also block server addresses written without //.",
     },
     "claude-code": {
       status: "yes",
@@ -539,7 +539,7 @@ export const status = {
       status: "yes",
       evidenceUrl: "https://opencode.ai/docs/skills#mcp-skills",
       notes:
-        "Since 2.6.0, skills from servers that offer io.modelcontextprotocol/skills load as <server>:<skill> in every build; the mcp_skills flag is removed and a leftover setting is ignored. They are advertised and loaded like other skills, without a prompt; nothing is read until a skill or one of its files is used, and each file is checked against the size and digest the server listed. A skill rule for *@sha256:* set to ask prompts once per skill version, and a managed skill.use policy blocks them. A server that offers skills does not have its instructions included. 2.6.0 also retries transient MCP resource reads up to twice. Skills from .opencode/skills on disk remain. Verified 2026-12-18.",
+        "Since 2.6.0, skills from servers that offer io.modelcontextprotocol/skills load as <server>:<skill> in every build; the mcp_skills flag is removed and a leftover setting is ignored. They are advertised and loaded like other skills, without a prompt; nothing is read until a skill or one of its files is used, and each file is checked against the size and digest the server listed. A skill rule for *@sha256:* set to ask prompts once per skill version, and a managed skill.use policy blocks them. A server that offers skills does not have its instructions included. 2.6.0 also retries transient MCP resource reads up to twice. 2.7.0 loads MCP skills before external plugins, so plugins can inspect or override them, and includes skills from servers a client attaches through the experimental client MCP API. Skills from .opencode/skills on disk remain. Verified 2026-12-30.",
     },
     "factory-droid": {
       status: "no",
@@ -559,7 +559,7 @@ export const status = {
       status: "yes",
       evidenceUrl: "https://docs.grok.com/build/agents-window/mcp",
       notes:
-        "Marketplace Add to Grok Build runs OAuth. Static CLIENT_ID/SECRET in mcp.json. Legacy Cursor CLI: agent mcp login. Cloud OAuth is per user on Cursor's backend. Servers that reject local redirect URLs sign in through a Cursor-hosted callback page (Oct 9). Cloud Agents show a sign-in card for missing permissions named by the server mid-call, and keep the granted scopes for later sign-ins (Oct 19). IDE 3.31 (Nov 20) signs in when the default local callback port is in use. Desktop 3.33 (Dec 9) shows sign-in progress with Cancel and Reopen; 3.34 (Dec 10) says why a sign-in failed and names missing setup values.",
+        "Marketplace Add to Grok Build runs OAuth. Static CLIENT_ID/SECRET in mcp.json. Legacy Cursor CLI: agent mcp login. Cloud OAuth is per user on Cursor's backend. Servers that reject local redirect URLs sign in through a Cursor-hosted callback page (Oct 9). Cloud Agents show a sign-in card for missing permissions named by the server mid-call, and keep the granted scopes for later sign-ins (Oct 19). IDE 3.31 (Nov 20) signs in when the default local callback port is in use. Desktop 3.33 (Dec 9) shows sign-in progress with Cancel and Reopen; 3.34 (Dec 10) says why a sign-in failed and names missing setup values. 3.36 (Dec 23) asks you to sign in when an agent reaches a plugin server you haven't signed in to, lets Sign In work after a server refused a refresh, signs in to custom OAuth servers from more providers, names a missing client-secret environment variable, and shows a server the agent host signed in to as Connected after a restart.",
     },
     "claude-code": {
       status: "yes",
@@ -571,13 +571,13 @@ export const status = {
       status: "yes",
       evidenceUrl: "https://docs.grok.com/build/features/mcp-servers",
       notes:
-        "Remote HTTP triggers a browser flow. Tokens in ~/.grok/mcp_credentials.json. TUI /mcps i to authenticate. Grok Build 2.0.9 (Dec 3) signs in to servers that only support client metadata documents, and continues when the saved credential store cannot be read.",
+        "Remote HTTP triggers a browser flow. Tokens in ~/.grok/mcp_credentials.json. TUI /mcps i to authenticate. Grok Build 2.0.9 (Dec 3) signs in to servers that only support client metadata documents, and continues when the saved credential store cannot be read. 2.0.25 (Dec 18) requests additional OAuth scopes when a server sends a scope challenge, and skips OAuth on servers with static credentials.",
     },
     opencode: {
       status: "yes",
-      evidenceUrl: "https://github.com/anomalyco/opencode/releases/tag/v2.6.7",
+      evidenceUrl: "https://github.com/anomalyco/opencode/releases/tag/v2.7.0",
       notes:
-        "Automatic for remote servers. Uses a pre-registered client, then CIMD, then DCR (2.2). opencode mcp auth / list / logout. 2.2.7 keeps rotating-token logins across concurrent refreshes and temporary token-endpoint failures. 2.3.0 fixes refreshes and localhost redirects when a server rewrites 127.0.0.1. 2.4.2 fixes sign-in to servers whose URL has a query string, such as the AWS MCP Server. 2.4.3 sends the granted scopes when refreshing tokens, fixing Microsoft Entra, and requests refresh tokens from Google. 2.6.4 accepts Microsoft Entra multi-tenant issuer templates, so Entra-backed servers sign in. 2.6.5 sends a server's configured headers on same-origin OAuth requests. 2.6.7 keeps MCP sign-ins on refresh: it drops a refused credential after a 401 and retries invalid_scope without a scope; the desktop app adds Sign out for signed-in servers.",
+        "Automatic for remote servers. Uses a pre-registered client, then CIMD, then DCR (2.2). opencode mcp auth / list / logout. 2.2.7 keeps rotating-token logins across concurrent refreshes and temporary token-endpoint failures. 2.3.0 fixes refreshes and localhost redirects when a server rewrites 127.0.0.1. 2.4.2 fixes sign-in to servers whose URL has a query string, such as the AWS MCP Server. 2.4.3 sends the granted scopes when refreshing tokens, fixing Microsoft Entra, and requests refresh tokens from Google. 2.6.4 accepts Microsoft Entra multi-tenant issuer templates, so Entra-backed servers sign in. 2.6.5 sends a server's configured headers on same-origin OAuth requests. 2.6.7 keeps MCP sign-ins on refresh: it drops a refused credential after a 401 and retries invalid_scope without a scope; the desktop app adds Sign out for signed-in servers. 2.7.0 saves a token refresh that answers after the 30-second wait, so a rotated refresh token is kept, and registers a new client after a server rejects the stored one with invalid_client.",
     },
     "factory-droid": {
       status: "yes",
@@ -721,6 +721,24 @@ export const timeline = [
 ] satisfies readonly TimelineEvent[];
 
 export const news = [
+  {
+    slug: "opencode-mcp-events-poll-2-7",
+    title: "OpenCode 2.7 polls MCP servers that can't push events",
+    publishedAt: "2026-12-29",
+    sourceName: "OpenCode release notes",
+    sourceUrl: "https://github.com/anomalyco/opencode/releases/tag/v2.7.0",
+    summary:
+      "Event-triggered automations and the event list now accept event types that a server offers only for polling, using events/poll; push stays preferred and webhook-only events are still rejected. The API still marks event automations experimental, so Push events stays Partial. The release also restarts stdio servers on the legacy handshake when they reject initialize after a late discovery reply, refreshes a shared connection's tool list on reconnect, keeps a token refresh that answers after 30 seconds, registers a new OAuth client after invalid_client, and loads MCP skills before external plugins.",
+  },
+  {
+    slug: "grok-build-desktop-mcp-sign-in-3-36",
+    title: "Grok Build Desktop 3.36 asks to sign in to plugin MCP servers",
+    publishedAt: "2026-12-23",
+    sourceName: "Grok Build changelog",
+    sourceUrl: "https://grok.com/product/build/changelog",
+    summary:
+      "In the desktop app, formerly Cursor, an agent that reaches a plugin MCP server you haven't signed in to asks you to sign in instead of failing, Sign In works after a server refused a refresh, and a slow server no longer holds up the others. Custom OAuth servers from more providers sign in, a missing client-secret environment variable is named, remote plugin servers connect through your system or PAC proxy, and team MCP deny rules also block addresses written without //. Statuses stay unchanged.",
+  },
   {
     slug: "factory-droid-mcp-fixes-1-41",
     title: "Factory Droid 1.34 to 1.41 keep MCP servers connected and explain blocks",
